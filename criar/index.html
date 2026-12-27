@@ -65,7 +65,7 @@ canvas{width:100%;height:auto;border:1px solid #e3e0f7;background:#fff}
       pal: [['#93C5FD', '#EFF6FF'], ['#FDBA74', '#FFF7ED'], ['#FDE68A', '#FFFBEB'], ['#BAE6FD', '#F0F9FF']]
     },
     carros: {
-      nome: 'Turbo Radical', icons: [3, 4, 5, 6, 7, 8, 9, 10], iconsP: [3, 4, 5, 6, 7, 8], ink: '#991b1b', accent: '#dc2626', pecas: 'pecas/carros/',
+      nome: 'Turbo Radical', ink: '#991b1b', accent: '#dc2626', pecas: 'pecas/carros/',
       chars: ['kid-carro', 'kid-bracos', 'kid-vitoria', 'capacete'],
       objs: ['bandeira', 'trofeu', 'velocimetro', 'pneu', 'cone', 'semaforo', 'capacete', 'pneus'],
       pal: [['#FCA5A5', '#FEF2F2'], ['#FDE68A', '#FFFBEB'], ['#BAE6FD', '#F0F9FF'], ['#D1D5DB', '#F9FAFB']]
@@ -167,6 +167,14 @@ canvas{width:100%;height:auto;border:1px solid #e3e0f7;background:#fff}
       pal: [['#F9A8D4', '#FDF2F8'], ['#FDE68A', '#FFFBEB'], ['#BAE6FD', '#F0F9FF'], ['#DDD6FE', '#F5F3FF']]
     }
   };
+  // ícones das etiquetas: objetos do tema + (opcional) símbolos que combinem (0 coração, 1 estrela, 2 patinha, 20 nota musical)
+  var EXTRA = { gatinhos: [2, 0, 1], fazendinha: [1, 0], princesas: [0, 1], pop: [20, 0, 1], escola2: [1], escola: [1] };
+  Object.keys(THEMES).forEach(function (k) {
+    var t = THEMES[k], o = [], e = EXTRA[k] || [], i, r = [];
+    for (i = 0; i < t.objs.length; i++) o.push(3 + i);
+    for (i = 0; i < Math.max(o.length, e.length); i++) { if (i < o.length) r.push(o[i]); if (i < e.length) r.push(e[i]); }
+    t.icons = r; t.iconsP = r;
+  });
 
   var $ = function (id) { return document.getElementById(id); };
   var sel = $('tema'), nome = $('nome'), corte = $('corte'), msg = $('msg');
@@ -189,7 +197,8 @@ canvas{width:100%;height:auto;border:1px solid #e3e0f7;background:#fff}
   function star(ctx, cx, cy, s, col) { ctx.fillStyle = col; ctx.beginPath(); for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? s * 0.22 : s * 0.5; ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); } ctx.closePath(); ctx.fill(); }
   function paw(ctx, cx, cy, s, col) { ctx.fillStyle = col; function o(x, y, rx, ry) { ctx.beginPath(); ctx.ellipse(cx + x * s, cy + y * s, rx * s, ry * s, 0, 0, 7); ctx.fill(); } o(0, 0.13, 0.27, 0.22); o(-0.3, -0.12, 0.1, 0.14); o(-0.1, -0.3, 0.1, 0.14); o(0.1, -0.3, 0.1, 0.14); o(0.3, -0.12, 0.1, 0.14); }
   function drawIcon(ctx, kind, cx, cy, s, t, imgs) {
-    if (kind === 0) heart(ctx, cx, cy, s, t.accent);
+    if (kind === 20) { ctx.fillStyle = t.accent; ctx.font = '700 ' + (s * 1.15) + 'px "Segoe UI Symbol","Noto Sans Symbols2","DejaVu Sans",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('\u266B', cx, cy); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; }
+    else if (kind === 0) heart(ctx, cx, cy, s, t.accent);
     else if (kind === 1) star(ctx, cx, cy, s, '#f5b50a');
     else if (kind === 2) paw(ctx, cx, cy, s, t.accent);
     else { var im = imgs[t.objs[(kind - 3) % t.objs.length]], k = Math.min(s / im.width, s / im.height); ctx.drawImage(im, cx - im.width * k / 2, cy - im.height * k / 2, im.width * k, im.height * k); }

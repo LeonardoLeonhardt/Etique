@@ -5,7 +5,7 @@ from icons import ICONS, THEMES, star
 # ---- Edite aqui ----------------------------------------------------------
 BRAND = 'Etiquê'
 SLOGAN = 'Pequenos detalhes, tudo identificado!'
-WA = '5554999911577'          # WhatsApp com país e DDD, só dígitos
+WA = '5554996956898'          # WhatsApp com país e DDD, só dígitos
 PRICE = 'R$ 14,90'            # preço do kit
 QTY = 80                      # etiquetas por kit
 SITE_URL = 'https://etique.vlumistudio.com.br'

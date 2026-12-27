@@ -41,6 +41,7 @@
   var PAL = {
     gatinhos: [['#FBCFE8', '#FFF1F7'], ['#FCE7D6', '#FFF8F1'], ['#FDE7C4', '#FFF8EA'], ['#FBD5E8', '#FFF4E6']],
     princesas: [['#E9D5FF', '#FBF5FF'], ['#FBCFE8', '#FFF5FA'], ['#FDE68A', '#FFFBEB'], ['#DDD6FE', '#F5F3FF']],
+    fazendinha: [['#F5C6F0', '#FFF1FB'], ['#FDE68A', '#FFFBEB'], ['#E9D5FF', '#FAF5FF'], ['#BAE6FD', '#F0F9FF']],
     pop: [['#7DD3FC', '#E0F2FE'], ['#FDBA74', '#FFEDD5'], ['#BEF264', '#ECFCCB'], ['#C4B5FD', '#FAE8FF']]
   };
   function pal(t, i) { var p = (PAL[t.id] || [[t.a, '#fff'], [t.b, '#fff'], [t.a, t.b], [t.b, '#fff']])[i % 4]; return '--l1:' + p[0] + ';--l2:' + p[1]; }

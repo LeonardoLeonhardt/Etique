@@ -43,6 +43,7 @@
     princesas: [['#E9D5FF', '#FBF5FF'], ['#FBCFE8', '#FFF5FA'], ['#FDE68A', '#FFFBEB'], ['#DDD6FE', '#F5F3FF']],
     fazendinha: [['#F5C6F0', '#FFF1FB'], ['#FDE68A', '#FFFBEB'], ['#E9D5FF', '#FAF5FF'], ['#BAE6FD', '#F0F9FF']],
     escola: [['#93C5FD', '#EFF6FF'], ['#FDBA74', '#FFF7ED'], ['#FDE68A', '#FFFBEB'], ['#BAE6FD', '#F0F9FF']],
+    escola2: [['#F9A8D4', '#FDF2F8'], ['#FDE68A', '#FFFBEB'], ['#BBF7D0', '#F0FDF4'], ['#DDD6FE', '#F5F3FF']],
     pop: [['#7DD3FC', '#E0F2FE'], ['#FDBA74', '#FFEDD5'], ['#BEF264', '#ECFCCB'], ['#C4B5FD', '#FAE8FF']]
   };
   function pal(t, i) { var p = (PAL[t.id] || [[t.a, '#fff'], [t.b, '#fff'], [t.a, t.b], [t.b, '#fff']])[i % 4]; return '--l1:' + p[0] + ';--l2:' + p[1]; }

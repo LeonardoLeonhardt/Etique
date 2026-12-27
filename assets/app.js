@@ -30,7 +30,7 @@
   var T = cfg.themes, st = { tema: T[0].id, nome: '', fonte: 'c' };
   var q = new URLSearchParams(location.search), qt = q.get('tema');
   if (qt && T.some(function (t) { return t.id === qt; })) st.tema = qt;
-  var inp = root.querySelector('#nome'), fol = root.querySelector('#folha'), go = root.querySelector('#go');
+  var inp = root.querySelector('#nome'), fol = root.querySelector('#folha'), go = root.querySelector('#go'), fol2 = document.getElementById('folha2'), cap2 = document.getElementById('kitcap'), wa2 = document.getElementById('kitwa');
   function th() { return T.filter(function (t) { return t.id === st.tema; })[0]; }
   function art(t, i) {
     if (t.arts && t.arts.length) return '<img src="assets/temas/' + t.id + '/' + t.arts[i % t.arts.length] + '" alt="">';
@@ -62,8 +62,9 @@
       + '<div class="f-small">' + rep(12, function (i) { return fl('sm', t, i % 4, n); }) + '</div>'
       + '<div class="f-round">' + rounds + '</div>';
   }
-  function fit() {
-    fol.querySelectorAll('.fl .nm').forEach(function (e) {
+  function fit() { fitIn(fol); if (fol2) fitIn(fol2); }
+  function fitIn(box) {
+    box.querySelectorAll('.fl .nm').forEach(function (e) {
       e.style.fontSize = ''; e.parentNode.classList.remove('noart');
       var s = parseFloat(getComputedStyle(e).fontSize), k = 0;
       var floor = e.parentNode.classList.contains('sm') ? 6.5 : 8;
@@ -71,7 +72,7 @@
       if (e.scrollWidth > e.clientWidth + 0.5) { e.parentNode.classList.add('noart'); k = 0; s = Math.max(s, floor); while (e.scrollWidth > e.clientWidth + 0.5 && s > 4 && k++ < 40) { s *= 0.94; e.style.fontSize = s + 'px'; } }
     });
   }
-  if (window.ResizeObserver) new ResizeObserver(function () { fit(); }).observe(fol);
+  if (window.ResizeObserver) new ResizeObserver(function () { fit(); }).observe(fol); if (fol2 && window.ResizeObserver) new ResizeObserver(function () { fitIn(fol2); }).observe(fol2);
   if (document.fonts) { document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', fit); document.fonts.ready && document.fonts.ready.then(fit); }
   setTimeout(fit, 400); setTimeout(fit, 1200);
   function render() {
@@ -81,10 +82,13 @@
     fol.style.setProperty('--bgimg', (t.hero && /\.jpe?g$/i.test(t.hero)) ? 'url(' + new URL('assets/temas/' + t.id + '/' + t.hero, location.href).href + ')' : 'none');
     fol.className = 'folha' + (st.fonte === 'l' ? ' fx2' : '') + (st.fonte === 'c' ? ' fxc' : '') + (st.fonte === 'u' ? ' up' : '') + (n.length > 9 ? ' long' : '');
     fol.innerHTML = folha(t, n);
+    if (fol2) { fol2.style.cssText = fol.style.cssText; fol2.className = fol.className; fol2.innerHTML = fol.innerHTML; }
+    if (cap2) cap2.textContent = 'Sua prévia: ' + t.n + (st.nome.trim() ? ' · ' + st.nome.trim() : '');
     fit();
     root.querySelectorAll('.th, .mini-th button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.t === st.tema); });
     var msg = 'Oi! Quero o kit de etiquetas escolares. Tema: ' + t.n + '.' + (st.nome.trim() ? ' Nome: ' + st.nome.trim() + '.' : '');
     go.href = 'https://wa.me/' + cfg.wa + '?text=' + encodeURIComponent(msg);
+    if (wa2) wa2.href = go.href;
   }
   inp.addEventListener('input', function () { st.nome = inp.value; render(); });
   root.querySelectorAll('.mini-th button').forEach(function (b) { b.addEventListener('click', function () { st.tema = b.dataset.t; render(); track('ViewContent', { content_name: th().n, content_category: 'tema' }); }); });

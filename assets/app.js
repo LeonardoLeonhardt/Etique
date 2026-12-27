@@ -55,6 +55,7 @@
     flores: [['#F9A8D4', '#FDF2F8'], ['#FDE68A', '#FFFBEB'], ['#BBF7D0', '#F0FDF4'], ['#FBCFE8', '#FFF1F7']],
     robos: [['#7DD3FC', '#F0F9FF'], ['#FDE047', '#FEFCE8'], ['#A5B4FC', '#EEF2FF'], ['#86EFAC', '#F0FDF4']],
     arcoiris: [['#F9A8D4', '#FDF2F8'], ['#FDE68A', '#FFFBEB'], ['#BAE6FD', '#F0F9FF'], ['#DDD6FE', '#F5F3FF']],
+    unicornio: [['#F9A8D4', '#FDF2F8'], ['#FDE68A', '#FFFBEB'], ['#DDD6FE', '#F5F3FF'], ['#BAE6FD', '#F0F9FF']],
     pop: [['#7DD3FC', '#E0F2FE'], ['#FDBA74', '#FFEDD5'], ['#BEF264', '#ECFCCB'], ['#C4B5FD', '#FAE8FF']]
   };
   function pal(t, i) { var p = (PAL[t.id] || [[t.a, '#fff'], [t.b, '#fff'], [t.a, t.b], [t.b, '#fff']])[i % 4]; return '--l1:' + p[0] + ';--l2:' + p[1]; }

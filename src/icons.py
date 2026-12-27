@@ -127,6 +127,7 @@ ICONS['escola'] = '''
 <path d="M8 48L50 10l42 38" fill="none" stroke="#DC2626" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="40" y="60" width="20" height="30" rx="2" fill="#2563EB"/><circle cx="50" cy="38" r="7" fill="#fff" stroke="#B45309" stroke-width="2"/>'''
 ICONS['escola2'] = ICONS['escola']
+ICONS['exploradores'] = ICONS['escola']
 ICONS['espaco'] = ICONS['espaco'].replace('STARS', star(18, 24, 8) + star(84, 20, 6, '#FDE047') + star(86, 54, 5, '#A5B4FC'))
 ICONS['arcoiris'] = ICONS['arcoiris'].replace('STARS2', star(50, 14, 7) + star(14, 30, 5, '#FDE047'))
 
@@ -138,6 +139,7 @@ THEMES = [
  ('fazendinha', 'Fazendinha Feliz', '#DCFCE7', '#FEF9C3', '#16A34A'),
  ('escola', 'Turminha Azul', '#DBEAFE', '#FEF9C3', '#2563EB'),
  ('escola2', 'Turminha Rosa', '#FCE7F3', '#FEF9C3', '#DB2777'),
+ ('exploradores', 'Pequenos Exploradores', '#DCFCE7', '#FEF3C7', '#15803D'),
  ('unicornio', 'Unicórnio', '#F5E9FF', '#FFE4F3', '#A855F7'),
  ('dinossauros', 'Dinossauros', '#DCFCE7', '#ECFCCB', '#16A34A'),
  ('futebol', 'Futebol', '#E0F2FE', '#DCFCE7', '#0EA5E9'),

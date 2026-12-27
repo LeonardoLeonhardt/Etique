@@ -196,3 +196,33 @@ section{padding:56px 0}.kit{padding:24px}.etq{font-size:24px}.stage .etq{font-si
 .f-med{gap:1cqw;justify-content:flex-start}.f-big{gap:1.2cqw}.f-small{gap:.8cqw}
 .f-title{font-size:4.2cqw}.f-logo{height:7cqw}
 .rd{max-width:17.5cqw}
+
+/* visual de adesivo (como nas folhas reais) */
+.folha{background:linear-gradient(165deg,var(--a),var(--b))}
+.folha:after{content:"";position:absolute;inset:-4cqw;background-image:var(--bgimg);background-size:cover;background-position:center;filter:blur(3.5cqw);opacity:.45;z-index:0}
+.folha:before{z-index:1}.folha>*{z-index:2}
+.fl{background:linear-gradient(100deg,var(--l1,var(--a)),var(--l2,#fff))!important;border:.9cqw solid #fff;outline:0;box-shadow:0 .5cqw 1.2cqw -.3cqw #0005;color:#3b0f6b;gap:.35em;padding-right:.7em;overflow:visible}
+.fl.sm{border-width:.45cqw;box-shadow:0 .3cqw .7cqw -.2cqw #0004}
+.fl .fa{background:none;padding:0;height:122%;margin:-.0em 0 0 -.15em;border-radius:50%;filter:drop-shadow(0 .2cqw .3cqw #0004)}
+.fl .nm{font-size:calc(1.18em*var(--nf,1));font-weight:800;letter-spacing:-.01em}
+.fl.sm .nm{font-size:calc(1.05em*var(--nf,1))}
+.fl .dc{width:1.05em;height:1.05em;filter:drop-shadow(0 0 .05em #fff)}
+.rd{border:1.1cqw solid #fff;outline:0;box-shadow:0 .6cqw 1.4cqw -.3cqw #0005}
+.rd .fa{padding:0}.rd .fa img,.rd .fa svg{object-fit:cover}
+.rd.rn{color:#3b0f6b}
+.f-title{border:.9cqw solid #fff;box-shadow:0 .5cqw 1.2cqw -.3cqw #0005;background:#fff;color:var(--c)}
+
+.f-hero.ph{background:var(--bgimg) center/cover}
+.f-hero.ph img{object-fit:contain;position:relative;backdrop-filter:none}
+.f-hero.ph:before{content:"";position:absolute;inset:0;backdrop-filter:blur(2.5cqw);background:#fff3}
+.f-med{justify-content:space-between}
+.f-small{gap:1.1cqw .9cqw}
+.fl.sm{height:1.7em;font-size:2.5cqw}
+.fl.med{font-size:4cqw;height:1.8em}
+
+.folha{grid-template-columns:minmax(0,54fr) minmax(0,46fr)}
+.f-hero.ph img{object-fit:cover}
+
+.f-small,.f-big,.f-med{min-width:0}.f-small{grid-template-columns:repeat(4,minmax(0,1fr))}.fl.sm{min-width:0}.fl.sm .nm{overflow:hidden}.folha:after{opacity:.35}
+
+.long .fl.sm .dc{display:none}.long .fl.sm{padding-right:.5em}.long .fl.sm .nm{font-size:calc(.92em*var(--nf,1))}

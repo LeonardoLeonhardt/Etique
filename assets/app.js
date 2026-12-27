@@ -38,8 +38,14 @@
   }
   var DECO = ['d-heart', 'd-star', 'd-paw', 'd-heart', 'd-star'];
   function deco(i) { return '<svg class="dc" viewBox="0 0 24 24" aria-hidden="true"><use href="#' + DECO[i % DECO.length] + '"/></svg>'; }
+  var PAL = {
+    gatinhos: [['#FBCFE8', '#FFF1F7'], ['#FCE7D6', '#FFF8F1'], ['#FDE7C4', '#FFF8EA'], ['#FBD5E8', '#FFF4E6']],
+    princesas: [['#E9D5FF', '#FBF5FF'], ['#FBCFE8', '#FFF5FA'], ['#FDE68A', '#FFFBEB'], ['#DDD6FE', '#F5F3FF']],
+    pop: [['#7DD3FC', '#E0F2FE'], ['#FDBA74', '#FFEDD5'], ['#BEF264', '#ECFCCB'], ['#C4B5FD', '#FAE8FF']]
+  };
+  function pal(t, i) { var p = (PAL[t.id] || [[t.a, '#fff'], [t.b, '#fff'], [t.a, t.b], [t.b, '#fff']])[i % 4]; return '--l1:' + p[0] + ';--l2:' + p[1]; }
   function fl(kind, t, i, name) {
-    return '<div class="fl ' + kind + ' v' + (i % 4) + '"><span class="fa">' + art(t, i) + '</span><span class="nm">' + esc(name) + '</span>' + deco(i) + '</div>';
+    return '<div class="fl ' + kind + ' v' + (i % 4) + '" style="' + pal(t, i) + '"><span class="fa">' + art(t, i) + '</span><span class="nm">' + esc(name) + '</span>' + deco(i) + '</div>';
   }
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function rep(n, f) { var h = ''; for (var i = 0; i < n; i++) h += f(i); return h; }
@@ -59,7 +65,8 @@
     var t = th(), n = (st.nome.trim() || 'Nome');
     var nf = Math.min(1, 8 / Math.max(n.length, 1));
     fol.style.cssText = '--a:' + t.a + ';--b:' + t.b + ';--c:' + t.c + ';--nf:' + nf.toFixed(3);
-    fol.className = 'folha' + (st.fonte === 'l' ? ' fx2' : '') + (st.fonte === 'u' ? ' up' : '');
+    fol.style.setProperty('--bgimg', (t.hero && /\.jpe?g$/i.test(t.hero)) ? 'url(' + new URL('assets/temas/' + t.id + '/' + t.hero, location.href).href + ')' : 'none');
+    fol.className = 'folha' + (st.fonte === 'l' ? ' fx2' : '') + (st.fonte === 'u' ? ' up' : '') + (n.length > 9 ? ' long' : '');
     fol.innerHTML = folha(t, n);
     root.querySelectorAll('.th, .mini-th button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.t === st.tema); });
     var msg = 'Oi! Quero o kit de etiquetas escolares. Tema: ' + t.n + '.' + (st.nome.trim() ? ' Nome: ' + st.nome.trim() + '.' : '');

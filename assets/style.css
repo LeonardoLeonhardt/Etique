@@ -1,3 +1,4 @@
+@font-face{font-family:'Lobster Two';font-weight:700;font-style:italic;font-display:swap;src:url(fonts/lobster-two-latin-700-italic.woff2) format('woff2')}
 @font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(fonts/nunito-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2')}
@@ -226,3 +227,13 @@ section{padding:56px 0}.kit{padding:24px}.etq{font-size:24px}.stage .etq{font-si
 .f-small,.f-big,.f-med{min-width:0}.f-small{grid-template-columns:repeat(4,minmax(0,1fr))}.fl.sm{min-width:0}.fl.sm .nm{overflow:hidden}.folha:after{opacity:.35}
 
 .long .fl.sm .dc{display:none}.long .fl.sm{padding-right:.5em}.long .fl.sm .nm{font-size:calc(.92em*var(--nf,1))}
+
+.folha.fxc .nm{font-family:'Lobster Two',cursive;font-style:italic;font-weight:700;font-size:calc(1.45em*var(--nf,1));letter-spacing:0;-webkit-text-stroke:.04em currentColor;padding-top:0}
+.folha.fxc.long .fl.sm .nm{font-size:calc(1.2em*var(--nf,1))}
+.folha.fxc .rd.rn .nm{font-size:calc(4.6cqw*var(--nf,1))}
+
+.folha.fxc .fl.sm .dc{display:none}.folha.fxc .fl.sm .nm{font-size:calc(1.12em*var(--nf,1))}
+.folha.fxc.long .fl.lg .nm{font-size:calc(1.12em*var(--nf,1))}.folha.fxc.long .fl.med .nm{font-size:calc(1.2em*var(--nf,1))}
+.folha.fxc.long .fl.sm .nm{font-size:calc(1em*var(--nf,1))}
+
+.folha.fxc .fl.sm .nm{font-size:calc(.95em*var(--nf,1));padding:0 .3em 0 0;text-align:center}.folha.fxc .fl.sm .fa{height:112%}.folha.fxc .fl.sm{gap:.1em}

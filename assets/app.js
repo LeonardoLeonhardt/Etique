@@ -27,7 +27,7 @@
     });
   }
   var root = document.getElementById('lab'); if (!root) return;
-  var T = cfg.themes, st = { tema: T[0].id, nome: '', fonte: 'r' };
+  var T = cfg.themes, st = { tema: T[0].id, nome: '', fonte: 'c' };
   var q = new URLSearchParams(location.search), qt = q.get('tema');
   if (qt && T.some(function (t) { return t.id === qt; })) st.tema = qt;
   var inp = root.querySelector('#nome'), fol = root.querySelector('#folha'), go = root.querySelector('#go');
@@ -66,7 +66,7 @@
     var nf = Math.min(1, 8 / Math.max(n.length, 1));
     fol.style.cssText = '--a:' + t.a + ';--b:' + t.b + ';--c:' + t.c + ';--nf:' + nf.toFixed(3);
     fol.style.setProperty('--bgimg', (t.hero && /\.jpe?g$/i.test(t.hero)) ? 'url(' + new URL('assets/temas/' + t.id + '/' + t.hero, location.href).href + ')' : 'none');
-    fol.className = 'folha' + (st.fonte === 'l' ? ' fx2' : '') + (st.fonte === 'u' ? ' up' : '') + (n.length > 9 ? ' long' : '');
+    fol.className = 'folha' + (st.fonte === 'l' ? ' fx2' : '') + (st.fonte === 'c' ? ' fxc' : '') + (st.fonte === 'u' ? ' up' : '') + (n.length > 9 ? ' long' : '');
     fol.innerHTML = folha(t, n);
     root.querySelectorAll('.th, .mini-th button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.t === st.tema); });
     var msg = 'Oi! Quero o kit de etiquetas escolares. Tema: ' + t.n + '.' + (st.nome.trim() ? ' Nome: ' + st.nome.trim() + '.' : '');

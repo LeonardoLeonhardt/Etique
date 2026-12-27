@@ -27,7 +27,7 @@ def etq(tid, name, cls='', size=None):
     st = f'--a:{a};--b:{b};--c:{c}' + (f';font-size:{size}px' if size else '')
     return f'<div class="etq {cls}" style="{st}"><svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><use href="#t-{tid}"/></svg><span class="nm">{html.escape(name)}</span></div>'
 
-LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#ff6b8a"/><stop offset=".5" stop-color="#ffc83d"/><stop offset="1" stop-color="#1fa5f0"/></linearGradient></defs><path d="M6 8h19l9 12-9 12H6a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z" fill="url(#lg)"/><circle cx="12" cy="20" r="3.2" fill="#fff"/></svg>'
+LOGO = '<img class="logo-img" src="assets/logo.png" alt="" width="161" height="54">'
 
 NAV = [('index.html', 'Início'), ('temas.html', 'Temas'), ('como-funciona.html', 'Como funciona'), ('duvidas.html', 'Dúvidas'), ('contato.html', 'Contato')]
 
@@ -38,7 +38,7 @@ def page(fname, title, desc, body, og=True, extra_head=''):
     return f'''<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{full_title}</title><meta name="description" content="{html.escape(desc)}">
-<meta name="theme-color" content="#6d3ff5"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#6d3ff5"><link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="{SITE_URL}/{'' if fname == 'index.html' else fname}">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="{BRAND}">
 <meta property="og:title" content="{html.escape(full_title)}"><meta property="og:description" content="{html.escape(desc)}">
@@ -47,11 +47,11 @@ def page(fname, title, desc, body, og=True, extra_head=''):
 <link rel="preload" href="assets/fonts/baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">{extra_head}</head><body>
 {sprite()}<a class="skip" href="#main">Pular para o conteúdo</a>
-<header class="hd"><div class="wrap"><a class="logo" href="index.html" aria-label="{BRAND}, página inicial">{LOGO}<b>{BRAND}</b></a>
+<header class="hd"><div class="wrap"><a class="logo" href="index.html" aria-label="{BRAND}, página inicial">{LOGO}</a>
 <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i>Menu</button>
 <nav class="nav" id="menu" aria-label="Principal">{nav}<a class="btn wa sm" href="{wa()}" target="_blank" rel="noopener">{WAI} Pedir no WhatsApp</a></nav></div></header>
 <main id="main">{body}</main>
-<footer class="ft"><div class="wrap"><div><a class="logo" href="index.html">{LOGO}<b>{BRAND}</b></a><p style="margin-top:10px">{SLOGAN}<br>Etiquetas escolares personalizadas com o nome da criança, entregues em PDF pelo WhatsApp.</p></div>
+<footer class="ft"><div class="wrap"><div><a class="logo" href="index.html">{LOGO}</a><p style="margin-top:10px">{SLOGAN}<br>Etiquetas escolares personalizadas com o nome da criança, entregues em PDF pelo WhatsApp.</p></div>
 <div><h4>Páginas</h4>{''.join(f'<a href="{h}">{t}</a>' for h, t in NAV)}</div>
 <div><h4>Fale com a gente</h4><a href="{wa()}" target="_blank" rel="noopener">WhatsApp</a><a href="privacidade.html">Privacidade</a></div></div>
 <p class="copy">© {BRAND}. Artes originais, sem personagens de filmes ou desenhos.</p></footer>

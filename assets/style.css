@@ -140,3 +140,5 @@ section{padding:56px 0}.kit{padding:24px}.etq{font-size:24px}.stage .etq{font-si
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 .etq.dot .nm{display:none}
 @media(max-width:520px){.stage .etq{font-size:17px}.stage .f1{left:2%;top:6%}.stage .f2{right:2%;top:14%}.stage .f3{left:4%;top:42%}.stage .f4{right:2%;top:52%}.stage .f5{left:30%;bottom:0}.th svg{width:76px;height:76px}.th{font-size:18px;padding:16px 8px 12px}.price b{font-size:48px}.price{flex-wrap:wrap}}
+
+.logo-img{height:54px;width:auto;display:block}.ft .logo-img{height:52px}

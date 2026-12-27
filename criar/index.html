@@ -65,7 +65,7 @@ canvas{width:100%;height:auto;border:1px solid #e3e0f7;background:#fff}
       pal: [['#93C5FD', '#EFF6FF'], ['#FDBA74', '#FFF7ED'], ['#FDE68A', '#FFFBEB'], ['#BAE6FD', '#F0F9FF']]
     },
     carros: {
-      nome: 'Turbo Radical', ink: '#991b1b', accent: '#dc2626', pecas: 'pecas/carros/',
+      nome: 'Turbo Radical', icons: [3, 4, 5, 6, 7, 8, 9, 10], iconsP: [3, 4, 5, 6, 7, 8], ink: '#991b1b', accent: '#dc2626', pecas: 'pecas/carros/',
       chars: ['kid-carro', 'kid-bracos', 'kid-vitoria', 'capacete'],
       objs: ['bandeira', 'trofeu', 'velocimetro', 'pneu', 'cone', 'semaforo', 'capacete', 'pneus'],
       pal: [['#FCA5A5', '#FEF2F2'], ['#FDE68A', '#FFFBEB'], ['#BAE6FD', '#F0F9FF'], ['#D1D5DB', '#F9FAFB']]
@@ -220,7 +220,7 @@ canvas{width:100%;height:auto;border:1px solid #e3e0f7;background:#fff}
     ctx.restore();
     // ícone à direita
     var showIcon = true, is = ih * 0.62, icx = ix + iw - ih * 0.62, icy = iy + ih / 2;
-    if (showIcon) drawIcon(ctx, kind === 'pequena' ? (idx % 2) : (idx % 8), icx, icy, is, t, imgs);
+    if (showIcon) drawIcon(ctx, (kind === 'pequena' ? (t.iconsP || [0, 1]) : (t.icons || [0, 1, 2, 3, 4, 5, 6, 7]))[idx % (kind === 'pequena' ? (t.iconsP || [0, 1]) : (t.icons || [0, 1, 2, 3, 4, 5, 6, 7])).length], icx, icy, is, t, imgs);
     // nome
     var tx0 = fx + fs + ih * 0.05, tx1 = icx - is * 0.7, fam = "'Lobster Two',cursive";
     ctx.fillStyle = t.ink; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';

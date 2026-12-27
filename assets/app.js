@@ -26,13 +26,21 @@
       if (a) track('Contact', { content_name: document.title });
     });
   }
+  var NF = ['Louise', 'Alice', 'Helena', 'Valentina', 'Maria', 'Sofia', 'Laura', 'Isabela', 'Manuela', 'Cecília', 'Lara', 'Júlia', 'Beatriz', 'Luna', 'Aurora'];
+  var NM = ['Noah', 'Miguel', 'Theo', 'Arthur', 'Davi', 'Heitor', 'Gael', 'Bernardo', 'Lucas', 'Enzo', 'Pedro', 'Benício', 'Samuel', 'Gabriel', 'Joaquim'];
+  function shuf(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  (function () {
+    var girls = shuf(NF), boys = shuf(NM), gset = ['Louise', 'Alice', 'Lara', 'Sofia'];
+    document.querySelectorAll('.stage .etq .nm').forEach(function (e) {
+      var isG = gset.indexOf(e.textContent.trim()) > -1;
+      e.textContent = (isG ? girls : boys).pop();
+    });
+  })();
   var root = document.getElementById('lab'); if (!root) return;
   var T = cfg.themes, st = { tema: T[0].id, nome: '', fonte: 'c' };
   var q = new URLSearchParams(location.search), qt = q.get('tema');
   if (qt && T.some(function (t) { return t.id === qt; })) st.tema = qt;
   var inp = root.querySelector('#nome'), fol = root.querySelector('#folha'), go = root.querySelector('#go'), fol2 = document.getElementById('folha2'), cap2 = document.getElementById('kitcap'), wa2 = document.getElementById('kitwa');
-  var NF = ['Louise', 'Alice', 'Helena', 'Valentina', 'Maria', 'Sofia', 'Laura', 'Isabela', 'Manuela', 'Cecília', 'Lara', 'Júlia', 'Beatriz', 'Luna', 'Aurora'];
-  var NM = ['Noah', 'Miguel', 'Theo', 'Arthur', 'Davi', 'Heitor', 'Gael', 'Bernardo', 'Lucas', 'Enzo', 'Pedro', 'Benício', 'Samuel', 'Gabriel', 'Joaquim'];
   var exF = NF[Math.floor(Math.random() * NF.length)], exM = NM[Math.floor(Math.random() * NM.length)];
   function exName(t) { return t.cat === 'm' ? exM : t.cat === 'f' ? exF : (exF.length % 2 ? exF : exM); }
   function th() { return T.filter(function (t) { return t.id === st.tema; })[0]; }

@@ -43,14 +43,14 @@ canvas{width:100%;height:auto;border:1px solid #e3e0f7;background:#fff}
   <div class="pg"><b>Folha 1 · médias e pequenas</b><canvas id="c1"></canvas></div>
   <div class="pg"><b>Folha 2 · grandes e redondas</b><canvas id="c2"></canvas></div>
 </div>
-<p class="info">Medidas: média 5,0 × 1,5 cm (30) · pequena 3,5 × 1,0 cm (40) · grande 7,0 × 2,0 cm (16) · redonda 2,5 cm (21). Margem de 1 cm, espaço de 2,5 mm entre etiquetas. Ao imprimir, escolha tamanho real (100%), sem ajustar à página.</p>
+<p class="info">Medidas: média 5,0 × 1,5 cm · pequena 3,5 × 1,0 cm · grande 7,0 × 2,0 cm · redonda 2,5 cm. Folha 1: 30 médias + 54 pequenas. Folha 2: 16 grandes + 10 médias + 21 redondas. Espaço de 2 mm entre etiquetas. Ao imprimir, escolha tamanho real (100%), sem ajustar à página.</p>
 </div>
 <script src="vendor/pdf-lib.min.js"></script>
 <script>
 (function () {
   // ---------- configuração (mude aqui) ----------
   var DPI = 300, MM = DPI / 25.4;
-  var PAGE_W = 210, PAGE_H = 297, MARGIN = 10, GAP = 2.5, GROUP_GAP = 5;
+  var PAGE_W = 210, PAGE_H = 297, HX = 9.5, GAP = 2, GROUP_GAP = 4;
   var SIZES = {
     media:   { w: 50, h: 15, cols: 3, rows: 10 },
     pequena: { w: 35, h: 10, cols: 5, rows: 8 },
@@ -141,24 +141,41 @@ canvas{width:100%;height:auto;border:1px solid #e3e0f7;background:#fff}
     ctx.restore();
     if (cutline) { ctx.save(); ctx.strokeStyle = '#9aa0b4'; ctx.lineWidth = 0.15 * MM; ctx.setLineDash([1.2 * MM, 0.8 * MM]); ctx.beginPath(); ctx.arc(cx, cy, d / 2, 0, 7); ctx.stroke(); ctx.restore(); }
   }
-  function grid(ctx, kind, y0mm, name, t, imgs, cut) {
-    var s = SIZES[kind], w = (s.w || s.d) * MM, h = (s.h || s.d) * MM, gap = GAP * MM, n = 0;
-    var totalW = s.cols * w + (s.cols - 1) * gap, x0 = (PAGE_W * MM - totalW) / 2, y0 = y0mm * MM;
-    for (var r = 0; r < s.rows; r++) for (var c = 0; c < s.cols; c++) {
-      var x = x0 + c * (w + gap), y = y0 + r * (h + gap);
+  // bloco de etiquetas: cols x rows, começando em (xmm, ymm); gx = espaço horizontal (mm)
+  function block(ctx, kind, xmm, ymm, cols, rows, gx, gy, start, name, t, imgs, cut) {
+    var s = SIZES[kind], w = (s.w || s.d) * MM, h = (s.h || s.d) * MM, n = start || 0;
+    for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
+      var x = (xmm + c * ((s.w || s.d) + gx)) * MM, y = (ymm + r * ((s.h || s.d) + gy)) * MM;
       if (kind === 'redonda') round(ctx, x, y, w, n, name, t, imgs, cut); else pill(ctx, x, y, w, h, kind, n, name, t, imgs, cut);
       n++;
     }
-    return s.rows * (s.h || s.d) + (s.rows - 1) * GAP;
+    return rows * (s.h || s.d) + (rows - 1) * gy;
   }
-  function renderSheets(t, imgs, name, cut, cv1, cv2) {
+  function header(ctx, n, total, t, logo) {
+    var y = 5 * MM, lh = 8 * MM, lw = logo.width * lh / logo.height, x = HX * MM;
+    ctx.drawImage(logo, x, y, lw, lh);
+    ctx.textBaseline = 'middle'; ctx.fillStyle = '#6b6890';
+    ctx.font = '800 ' + (2.6 * MM) + 'px Nunito, sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('Pequenos detalhes, tudo identificado!', x + lw + 3 * MM, y + lh / 2);
+    ctx.textAlign = 'right'; ctx.font = '800 ' + (2.5 * MM) + 'px Nunito, sans-serif';
+    ctx.fillText(t.nome + '  ·  Folha ' + n + ' de ' + total, (PAGE_W - HX) * MM, y + lh / 2);
+    ctx.strokeStyle = '#e3e0f7'; ctx.lineWidth = 0.25 * MM; ctx.beginPath(); ctx.moveTo(HX * MM, 15 * MM); ctx.lineTo((PAGE_W - HX) * MM, 15 * MM); ctx.stroke();
+  }
+  function renderSheets(t, imgs, name, cut, cv1, cv2, logo) {
     var W = Math.round(PAGE_W * MM), H = Math.round(PAGE_H * MM);
     [cv1, cv2].forEach(function (cv) { cv.width = W; cv.height = H; var c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); });
-    var c1 = cv1.getContext('2d'), c2 = cv2.getContext('2d');
-    var h1 = grid(c1, 'media', MARGIN, name, t, imgs, cut);
-    grid(c1, 'pequena', MARGIN + h1 + GROUP_GAP, name, t, imgs, cut);
-    var h2 = grid(c2, 'grande', MARGIN, name, t, imgs, cut);
-    grid(c2, 'redonda', MARGIN + h2 + GROUP_GAP, name, t, imgs, cut);
+    var c1 = cv1.getContext('2d'), c2 = cv2.getContext('2d'), Y0 = 18, G = GAP;
+    header(c1, 1, 2, t, logo); header(c2, 2, 2, t, logo);
+    // Folha 1: 30 médias (3x10) + coluna lateral de 14 pequenas + 40 pequenas (5x8)
+    var X1 = (PAGE_W - 191) / 2;
+    var hm = block(c1, 'media', X1, Y0, 3, 10, G, G, 0, name, t, imgs, cut);
+    block(c1, 'pequena', X1 + 3 * 50 + 2 * G + G, Y0, 1, 14, G, G, 0, name, t, imgs, cut);
+    block(c1, 'pequena', X1, Y0 + hm + GROUP_GAP, 5, 8, (191 - 5 * 35) / 4, G, 3, name, t, imgs, cut);
+    // Folha 2: 16 grandes (2x8) + coluna lateral de 10 médias + 21 redondas (7x3)
+    var X2 = (PAGE_W - 194) / 2;
+    var hg = block(c2, 'grande', X2, Y0, 2, 8, G, G, 0, name, t, imgs, cut);
+    block(c2, 'media', X2 + 2 * 70 + G + G, Y0, 1, 10, G, G, 3, name, t, imgs, cut);
+    block(c2, 'redonda', X2, Y0 + hg + GROUP_GAP, 7, 3, (194 - 7 * 25) / 6, G, 0, name, t, imgs, cut);
   }
 
   // ---------- ações ----------
@@ -167,8 +184,8 @@ canvas{width:100%;height:auto;border:1px solid #e3e0f7;background:#fff}
   function draw() {
     var t = THEMES[sel.value];
     msg.textContent = 'Carregando…';
-    return Promise.all([loadTheme(t), document.fonts.load("italic 700 40px 'Lobster Two'")]).then(function (r) {
-      renderSheets(t, r[0], currentName(), corte.checked, $('c1'), $('c2'));
+    return Promise.all([loadTheme(t), document.fonts.load("italic 700 40px 'Lobster Two'"), document.fonts.load("800 20px Nunito"), loadImg('../assets/logo.png')]).then(function (r) {
+      renderSheets(t, r[0], currentName(), corte.checked, $('c1'), $('c2'), r[3]);
       msg.textContent = 'Prévia pronta (' + currentName() + ').';
     }).catch(function (e) { msg.textContent = 'Erro: ' + e.message; throw e; });
   }

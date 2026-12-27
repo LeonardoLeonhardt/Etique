@@ -9,7 +9,9 @@ WA = '5554996956898'          # WhatsApp com país e DDD, só dígitos
 PRICE = 'R$ 14,90'            # preço do kit
 QTY = 80                      # etiquetas por kit
 SITE_URL = 'https://etique.vlumistudio.com.br'
-ASSET_V = '20261227b'         # mude este valor a cada alteração de CSS/JS, para o celular não usar arquivo antigo
+PIXEL_ID = ''                 # ID do pixel da Meta (só números). Vazio = pixel e aviso de cookies desligados
+DOMAIN_VERIFY = ''            # código de verificação de domínio da Meta (opcional)
+ASSET_V = '20261227c'         # mude este valor a cada alteração de CSS/JS, para o celular não usar arquivo antigo
 # --------------------------------------------------------------------------
 
 WA_PATH = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z'
@@ -34,7 +36,7 @@ NAV = [('index.html', 'Início'), ('temas.html', 'Temas'), ('como-funciona.html'
 
 def page(fname, title, desc, body, og=True, extra_head=''):
     nav = ''.join(f'<a href="{h}"{" class=on aria-current=page" if h == fname else ""}>{t}</a>' for h, t in NAV)
-    cfg = json.dumps({'wa': WA, 'themes': [{'id': i, 'n': n, 'a': a, 'b': b, 'c': c} for i, n, a, b, c in THEMES]}, ensure_ascii=False)
+    cfg = json.dumps({'wa': WA, 'pixel': PIXEL_ID, 'themes': [{'id': i, 'n': n, 'a': a, 'b': b, 'c': c} for i, n, a, b, c in THEMES]}, ensure_ascii=False)
     full_title = f'{title} | {BRAND}' if fname != 'index.html' else f'{BRAND}: etiquetas escolares personalizadas com o nome da criança'
     return f'''<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -44,7 +46,7 @@ def page(fname, title, desc, body, og=True, extra_head=''):
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="{BRAND}">
 <meta property="og:title" content="{html.escape(full_title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="{SITE_URL}/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image">{('<meta name="facebook-domain-verification" content="' + DOMAIN_VERIFY + '">') if DOMAIN_VERIFY else ''}
 <link rel="preload" href="assets/fonts/baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css?v={ASSET_V}">{extra_head}</head><body>
 {sprite()}<a class="skip" href="#main">Pular para o conteúdo</a>
@@ -54,10 +56,13 @@ def page(fname, title, desc, body, og=True, extra_head=''):
 <main id="main">{body}</main>
 <footer class="ft"><div class="wrap"><div><a class="logo" href="index.html">{LOGO}</a><p style="margin-top:10px">{SLOGAN}<br>Etiquetas escolares personalizadas com o nome da criança, entregues em PDF pelo WhatsApp.</p></div>
 <div><h4>Páginas</h4>{''.join(f'<a href="{h}">{t}</a>' for h, t in NAV)}</div>
-<div><h4>Fale com a gente</h4><a href="{wa()}" target="_blank" rel="noopener">WhatsApp</a><a href="privacidade.html">Privacidade</a></div></div>
+<div><h4>Fale com a gente</h4><a href="{wa()}" target="_blank" rel="noopener">WhatsApp</a><a href="privacidade.html">Privacidade</a>{COOKIE_LINK if PIXEL_ID else ''}</div></div>
 <p class="copy">© {BRAND}. Artes originais, sem personagens de filmes ou desenhos.</p></footer>
 <a class="wafab" href="{wa()}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">{WAI}</a>
-<script>window.SITE={cfg};</script><script src="assets/app.js?v={ASSET_V}" defer></script></body></html>'''
+{COOKIE_BANNER if PIXEL_ID else ''}<script>window.SITE={cfg};</script><script src="assets/app.js?v={ASSET_V}" defer></script></body></html>'''
+
+COOKIE_BANNER = '<div class="ck" id="ck" role="dialog" aria-label="Aviso de cookies" hidden><p>Usamos um cookie de medição da Meta para entender quais anúncios funcionam. Isso nunca inclui o nome digitado na prévia. Você pode recusar. <a href="privacidade.html">Saiba mais</a></p><div><button type="button" class="btn sm ghost" id="ck-no">Recusar</button><button type="button" class="btn sm" id="ck-yes">Aceitar</button></div></div>'
+COOKIE_LINK = '<a href="#" id="ck-open">Preferências de cookies</a>'
 
 def th_cards(link_index=False):
     out = ''
@@ -104,6 +109,7 @@ def faq(items):
 def cta_final(h='Vamos identificar tudo antes das aulas?', p='Escolha o tema e peça pelo WhatsApp. A prévia é por nossa conta.'):
     return f'<section><div class="wrap"><div class="final"><h2>{h}</h2><p>{p}</p><a class="btn wa" href="{wa()}" target="_blank" rel="noopener">{WAI} Pedir meu kit agora</a></div></div></section>'
 
+PRIV_WHERE = { "<h2>Onde isso acontece</h2><p>O atendimento é feito pelo WhatsApp. Este site não grava o que você digita na prévia: ela funciona só no seu navegador.</p><h2>Cookies e anúncios (pixel da Meta)</h2><p>Se você aceitar, usamos o pixel da Meta (Facebook e Instagram) para medir quais anúncios levam pessoas ao site e para mostrar anúncios a quem já visitou. Ele registra páginas visitadas, o tema escolhido e cliques nos botões do WhatsApp, e usa cookies para isso. Nunca enviamos o nome digitado na prévia. Se você recusar, nenhum cookie de medição é criado. Você pode mudar a escolha a qualquer momento em Preferências de cookies, no rodapé do site.</p>" if PIXEL_ID else "<h2>Onde isso acontece</h2><p>O atendimento é feito pelo WhatsApp. Este site não usa cookies de anúncio nem de rastreamento e não grava o que você digita na prévia: ela funciona só no seu navegador.</p>" }
 pages = {}
 
 # ---------------- INÍCIO ----------------
@@ -172,7 +178,7 @@ pages['privacidade.html'] = page('privacidade.html', 'Privacidade', 'Como a Etiq
 <p class="note">Texto-base para revisão antes de publicar: preencha os dados de quem atende (nome ou razão social e contato).</p>
 <h2>Quais dados usamos</h2><p>Para criar as etiquetas, usamos apenas o nome (ou apelido) que você escolhe colocar nelas e o tema desejado. Não pedimos fotos, documentos nem outras informações da criança.</p>
 <h2>Para que usamos</h2><p>Somente para criar e entregar o arquivo de etiquetas que você pediu e para falar com você sobre o pedido.</p>
-<h2>Onde isso acontece</h2><p>O atendimento é feito pelo WhatsApp. Este site não usa cookies de anúncio nem de rastreamento e não grava o que você digita na prévia: ela funciona só no seu navegador.</p>
+{PRIV_WHERE}
 <h2>Por quanto tempo guardamos</h2><p>Guardamos os dados do pedido apenas pelo tempo necessário para entregar e para corrigir eventuais erros. Você pode pedir a exclusão a qualquer momento pelo WhatsApp.</p>
 <h2>Crianças</h2><p>Os pedidos devem ser feitos por um adulto responsável pela criança ou com a autorização dos pais ou responsáveis.</p>
 <h2>Seus direitos</h2><p>Você pode pedir acesso, correção ou exclusão dos seus dados, conforme a Lei Geral de Proteção de Dados (LGPD), chamando no WhatsApp.</p>

@@ -22,3 +22,8 @@ Crie um registro CNAME (por exemplo `etiquetas`) apontando para o endereço que 
 - Confirmar o número do WhatsApp, o preço e a quantidade de etiquetas.
 - Revisar `privacidade.html` (completar os dados de quem atende).
 - Testar os links do WhatsApp e a prévia no celular.
+
+## Pixel da Meta
+No topo do `build.py`, preencha `PIXEL_ID` (só números) e, se quiser, `DOMAIN_VERIFY` (código de verificação de domínio da Meta).
+Rode `python3 build.py`, e a cada mudança de CSS ou JS altere também `ASSET_V`. Com `PIXEL_ID` vazio, o pixel e o aviso de cookies ficam desligados.
+Eventos: PageView, ViewContent (tema escolhido na prévia) e Contact (clique no WhatsApp). O pixel só carrega depois que a pessoa aceita os cookies.

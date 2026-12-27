@@ -2,6 +2,30 @@
   var cfg = window.SITE || {};
   var burger = document.querySelector('.burger'), nav = document.querySelector('.nav');
   if (burger && nav) burger.addEventListener('click', function () { var o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+
+  /* ---- Pixel da Meta (só com consentimento) ---- */
+  var PIX = cfg.pixel, KEY = 'etq-consent', ck = document.getElementById('ck');
+  function getC() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function setC(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function loadPixel() {
+    if (!PIX || window.fbq) return;
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIX); fbq('track', 'PageView');
+  }
+  function track(ev, data) { if (window.fbq && getC() === 'yes') fbq('track', ev, data || {}); }
+  window.etqTrack = track;
+  if (PIX) {
+    var c = getC();
+    if (c === 'yes') loadPixel(); else if (!c && ck) ck.hidden = false;
+    var yes = document.getElementById('ck-yes'), no = document.getElementById('ck-no'), op = document.getElementById('ck-open');
+    if (yes) yes.addEventListener('click', function () { setC('yes'); ck.hidden = true; loadPixel(); });
+    if (no) no.addEventListener('click', function () { setC('no'); ck.hidden = true; if (window.fbq) { try { fbq('consent', 'revoke'); } catch (e) {} } });
+    if (op) op.addEventListener('click', function (e) { e.preventDefault(); ck.hidden = false; });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="https://wa.me"]');
+      if (a) track('Contact', { content_name: document.title });
+    });
+  }
   var root = document.getElementById('lab'); if (!root) return;
   var T = cfg.themes, st = { tema: T[0].id, nome: '', fonte: 'r' };
   var q = new URLSearchParams(location.search), qt = q.get('tema');
@@ -28,7 +52,7 @@
     go.href = 'https://wa.me/' + cfg.wa + '?text=' + encodeURIComponent(msg);
   }
   inp.addEventListener('input', function () { st.nome = inp.value; render(); });
-  root.querySelectorAll('.mini-th button').forEach(function (b) { b.addEventListener('click', function () { st.tema = b.dataset.t; render(); }); });
+  root.querySelectorAll('.mini-th button').forEach(function (b) { b.addEventListener('click', function () { st.tema = b.dataset.t; render(); track('ViewContent', { content_name: th().n, content_category: 'tema' }); }); });
   root.querySelectorAll('.chips button').forEach(function (b) { b.addEventListener('click', function () { st.fonte = b.dataset.f; root.querySelectorAll('.chips button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); render(); }); });
   document.querySelectorAll('a[data-tema]').forEach(function (a) { a.addEventListener('click', function () { st.tema = a.dataset.tema; render(); }); });
   window.addEventListener('resize', render);

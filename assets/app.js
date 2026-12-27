@@ -47,6 +47,9 @@
     exploradores: [['#7DD3FC', '#E0F2FE'], ['#FDE047', '#FEFCE8'], ['#86EFAC', '#F0FDF4'], ['#FDBA74', '#FFF7ED']],
     espaco: [['#60A5FA', '#EFF6FF'], ['#FDBA74', '#FFF7ED'], ['#93C5FD', '#F0F9FF'], ['#C4B5FD', '#F5F3FF']],
     futebol: [['#93C5FD', '#EFF6FF'], ['#FDE047', '#FEFCE8'], ['#86EFAC', '#F0FDF4'], ['#7DD3FC', '#F0F9FF']],
+    dinossauros: [['#86EFAC', '#F0FDF4'], ['#FDBA74', '#FFF7ED'], ['#93C5FD', '#EFF6FF'], ['#C4B5FD', '#F5F3FF']],
+    carros: [['#FCA5A5', '#FEF2F2'], ['#FDE047', '#FEFCE8'], ['#93C5FD', '#EFF6FF'], ['#86EFAC', '#F0FDF4']],
+    oceano: [['#7DD3FC', '#F0F9FF'], ['#86EFAC', '#F0FDF4'], ['#FDBA74', '#FFF7ED'], ['#C4B5FD', '#F5F3FF']],
     pop: [['#7DD3FC', '#E0F2FE'], ['#FDBA74', '#FFEDD5'], ['#BEF264', '#ECFCCB'], ['#C4B5FD', '#FAE8FF']]
   };
   function pal(t, i) { var p = (PAL[t.id] || [[t.a, '#fff'], [t.b, '#fff'], [t.a, t.b], [t.b, '#fff']])[i % 4]; return '--l1:' + p[0] + ';--l2:' + p[1]; }

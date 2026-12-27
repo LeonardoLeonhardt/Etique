@@ -142,3 +142,16 @@ section{padding:56px 0}.kit{padding:24px}.etq{font-size:24px}.stage .etq{font-si
 @media(max-width:520px){.stage .etq{font-size:17px}.stage .f1{left:2%;top:6%}.stage .f2{right:2%;top:14%}.stage .f3{left:4%;top:42%}.stage .f4{right:2%;top:52%}.stage .f5{left:30%;bottom:0}.th svg{width:76px;height:76px}.th{font-size:18px;padding:16px 8px 12px}.price b{font-size:48px}.price{flex-wrap:wrap}}
 
 .logo-img{height:54px;width:auto;display:block}.ft .logo-img{height:52px}
+
+.stage .f6,.stage .f7{display:none}
+@media(max-width:900px){
+.hero{padding:26px 0 34px;background:radial-gradient(520px 320px at 100% 0,#e3d9ff,transparent 70%),radial-gradient(520px 320px at 0 70%,#d3efff,transparent 70%),linear-gradient(180deg,#fbfaff,#f2edff)}
+.hero .wrap{gap:18px}.stage{order:0;min-height:330px;margin:4px -6px 0}
+.hero h1{margin:14px 0 12px}.hero p.lead{font-size:18px}
+.ticks{margin:16px 0 20px;gap:8px}.ticks li{font-size:16px}
+.cta{flex-direction:column}.cta .btn{width:100%;padding:18px 20px}
+.stage .etq{font-size:20px}.stage .f6,.stage .f7{display:inline-flex}
+.stage .f1{left:0;top:2%}.stage .f2{right:0;top:9%}.stage .f3{left:2%;top:36%}.stage .f4{right:0;top:44%}.stage .f5{left:30%;top:76%;bottom:auto}.stage .f6{right:6%;top:25%;transform:rotate(-4deg);animation:fl 6s ease-in-out -2s infinite}.stage .f7{left:2%;top:62%;transform:rotate(5deg);animation:fl 7s ease-in-out -1s infinite}
+.stage .arc{inset:0;width:100%}.stage .conf circle{opacity:.9}
+}
+@media(max-width:520px){.stage{min-height:340px}.stage .etq{font-size:19px}.hero h1{font-size:36px}}

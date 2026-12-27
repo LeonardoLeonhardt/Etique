@@ -69,8 +69,8 @@ arcs = ''.join(f'<path d="M{20+i*9} 400A{190-i*9} {190-i*9} 0 0 1 {400-i*9-20+9*
 STAGE = f'''<div class="stage" aria-hidden="true">
 <svg class="arc" viewBox="0 0 500 470" preserveAspectRatio="xMidYMid meet"><g fill="none" stroke-linecap="round" stroke-width="22" opacity=".9">
 <path d="M40 420A210 210 0 0 1 460 420" stroke="#ff6b8a"/><path d="M68 420A182 182 0 0 1 432 420" stroke="#ffc83d"/><path d="M96 420A154 154 0 0 1 404 420" stroke="#27cfa0"/><path d="M124 420A126 126 0 0 1 376 420" stroke="#1fa5f0"/><path d="M152 420A98 98 0 0 1 348 420" stroke="#6d3ff5"/></g>
-{star(70,60,14)}{star(440,40,10,'#1fa5f0')}{star(470,330,12,'#ff6b8a')}{star(30,260,9,'#27cfa0')}</svg>
-{etq('unicornio','Louise','f1')}{etq('futebol','Theo','f2 sq')}{etq('espaco','Miguel','f3')}{etq('dinossauros','Alice','f4')}{etq('oceano','Davi','f5 sq')}</div>'''
+{star(70,60,14)}{star(440,40,10,'#1fa5f0')}{star(470,330,12,'#ff6b8a')}{star(30,260,9,'#27cfa0')}<g class="conf"><circle cx="110" cy="150" r="7" fill="#ffc83d"/><circle cx="400" cy="120" r="6" fill="#ff6b8a"/><circle cx="250" cy="30" r="8" fill="#27cfa0"/><circle cx="60" cy="340" r="6" fill="#1fa5f0"/><circle cx="440" cy="250" r="7" fill="#6d3ff5"/><path d="M180 70q10-16 20 0t20 0" stroke="#6d3ff5" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M330 360q10-16 20 0t20 0" stroke="#ff6b8a" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg>
+{etq('unicornio','Louise','f1')}{etq('futebol','Theo','f2 sq')}{etq('espaco','Miguel','f3')}{etq('dinossauros','Alice','f4')}{etq('oceano','Davi','f5 sq')}{etq('robos','Lara','f6')}{etq('princesas','Sofia','f7 sq')}</div>'''
 
 def benefits():
     items = [('⭐', '#fff2c7', 'Com o nome', 'Do jeito que a criança ama'), ('⚡', '#d7f3ff', 'Prático', 'Receba o PDF pelo WhatsApp'),

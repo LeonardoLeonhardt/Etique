@@ -122,6 +122,10 @@ ICONS['fazendinha'] = '''
 <path d="M14 88V44L50 14l36 30v44z" fill="#EF4444" stroke="#B91C1C" stroke-width="3" stroke-linejoin="round"/>
 <path d="M36 88V58h28v30" fill="#fff" stroke="#B91C1C" stroke-width="3"/><path d="M36 58l28 30M64 58L36 88" stroke="#B91C1C" stroke-width="3"/>
 <rect x="42" y="28" width="16" height="12" rx="2" fill="#fff"/>'''
+ICONS['escola'] = '''
+<path d="M14 90V46L50 14l36 32v44z" fill="#FDE68A" stroke="#B45309" stroke-width="3" stroke-linejoin="round"/>
+<path d="M8 48L50 10l42 38" fill="none" stroke="#DC2626" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="60" width="20" height="30" rx="2" fill="#2563EB"/><circle cx="50" cy="38" r="7" fill="#fff" stroke="#B45309" stroke-width="2"/>'''
 ICONS['espaco'] = ICONS['espaco'].replace('STARS', star(18, 24, 8) + star(84, 20, 6, '#FDE047') + star(86, 54, 5, '#A5B4FC'))
 ICONS['arcoiris'] = ICONS['arcoiris'].replace('STARS2', star(50, 14, 7) + star(14, 30, 5, '#FDE047'))
 
@@ -131,6 +135,7 @@ THEMES = [
  ('princesas', 'Reino Encantado', '#F5E9FF', '#FCE7F3', '#A855F7'),
  ('pop', 'Pop e Música', '#E0E7FF', '#FAE8FF', '#9333EA'),
  ('fazendinha', 'Fazendinha Feliz', '#DCFCE7', '#FEF9C3', '#16A34A'),
+ ('escola', 'Turminha da Escola', '#DBEAFE', '#FEF9C3', '#2563EB'),
  ('unicornio', 'Unicórnio', '#F5E9FF', '#FFE4F3', '#A855F7'),
  ('dinossauros', 'Dinossauros', '#DCFCE7', '#ECFCCB', '#16A34A'),
  ('futebol', 'Futebol', '#E0F2FE', '#DCFCE7', '#0EA5E9'),

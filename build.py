@@ -11,7 +11,7 @@ QTY = 80                      # etiquetas por kit
 SITE_URL = 'https://etique.vlumistudio.com.br'
 PIXEL_ID = ''                 # ID do pixel da Meta (só números). Vazio = pixel e aviso de cookies desligados
 DOMAIN_VERIFY = ''            # código de verificação de domínio da Meta (opcional)
-ASSET_V = '20261227zo'         # mude este valor a cada alteração de CSS/JS, para o celular não usar arquivo antigo
+ASSET_V = '20261227zp'         # mude este valor a cada alteração de CSS/JS, para o celular não usar arquivo antigo
 # --------------------------------------------------------------------------
 
 WA_PATH = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z'
@@ -135,6 +135,7 @@ FAQ = [
  ('Posso pedir mais de um tema ou mais de um nome?', 'Pode. Conte no WhatsApp quantas crianças e quais temas, e combinamos o melhor kit para a sua família.'),
  ('As artes usam personagens de filmes e desenhos?', 'Não. Todas as nossas artes são originais, para não infringir direitos autorais de ninguém.'),
  ('Em que papel eu imprimo?', 'O ideal é papel adesivo (fosco ou vinil, para jato de tinta ou laser, conforme a sua impressora). Veja as dicas na página Como funciona.'),
+ ('Posso usar a foto ou o desenho do meu filho nas etiquetas?', 'Pode. Você manda a imagem pelo WhatsApp e mostramos a prévia antes de pagar. Também criamos um personagem de desenho a partir da foto. Usamos a imagem só para o seu pedido e apagamos depois da entrega. O valor é combinado no WhatsApp.'),
  ('Posso corrigir se o nome estiver errado?', 'Claro. Como a prévia é aprovada por você antes do pagamento, o erro quase nunca acontece. Se houver erro nosso no arquivo final, corrigimos sem custo.'),
 ]
 def faq(items):
@@ -163,7 +164,19 @@ pages['index.html'] = page('index.html', '', f'Etiquetas escolares personalizada
 <div class="price"><b>{PRICE}</b><small>por kit, pagamento por Pix</small></div><br>
 <a class="btn wa" id="kitwa" href="{wa(f'Oi! Quero o kit de etiquetas escolares.')}" target="_blank" rel="noopener">{WAI} Pedir meu kit agora</a></div>
 <div class="kit-prev"><div class="folha" id="folha2" aria-hidden="true"></div><small id="kitcap">Sua prévia</small><a class="ghost-link" href="#previa">Mudar nome ou tema</a></div></div></div></section>
-<section class="soft"><div class="wrap"><div class="sec-h"><span class="tag">Como funciona</span><h2>É simples, rápido e 100% online</h2></div>{steps()}</div></section>
+<section class="soft" id="personalizado"><div class="wrap"><div class="sec-h"><span class="tag">Personalizado</span><h2>Quer algo só seu? Personalize do seu jeito</h2><p>Além dos temas prontos, você pode criar etiquetas únicas. Fale com a gente pelo WhatsApp.</p></div>
+<div class="cols two">
+<div class="box custom"><svg class="ci" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="11" width="38" height="28" rx="7" fill="#e0f2fe" stroke="#1fa5f0" stroke-width="3"/><circle cx="24" cy="25" r="8" fill="#fff" stroke="#1fa5f0" stroke-width="3"/><path d="M17 11l3-5h8l3 5" fill="none" stroke="#1fa5f0" stroke-width="3" stroke-linejoin="round"/></svg>
+<h3>Personalize com a imagem que quiser</h3><p>Mande uma foto, o desenho que seu filho fez, o bichinho de estimação ou uma ilustração sua. Colocamos a imagem nas etiquetas, junto com o nome e as cores que combinam.</p>
+<ul class="ticks"><li>Foto, desenho ou imagem da sua escolha</li><li>Você aprova a prévia antes de pagar</li><li>Valor combinado no WhatsApp</li></ul>
+<p style="margin-top:16px"><a class="btn wa" href="{wa('Oi! Quero etiquetas personalizadas com uma imagem que eu escolher.')}" target="_blank" rel="noopener">{WAI} Quero com a minha imagem</a></p></div>
+<div class="box custom"><svg class="ci" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="19" r="10" fill="#fff3c4" stroke="#ffc83d" stroke-width="3"/><path d="M7 43c2-10 9-14 17-14s15 4 17 14" fill="#ffe1ea" stroke="#ff6b8a" stroke-width="3" stroke-linecap="round"/><path d="M38 5l1.6 4 4 1.6-4 1.6L38 16l-1.6-3.8-4-1.6 4-1.6z" fill="#27cfa0"/></svg>
+<h3>Seu filho vira um personagem</h3><p>A partir de uma foto, criamos um personagem de desenho com a cara dele: cabelo, cor de pele e estilo. Ele estampa as etiquetas, com o nome e o tema que a criança mais gosta.</p>
+<ul class="ticks"><li>Personagem original, feito só para a sua criança</li><li>Você aprova o personagem antes de pagar</li><li>Valor combinado no WhatsApp</li></ul>
+<p style="margin-top:16px"><a class="btn wa" href="{wa('Oi! Quero que meu filho(a) vire um personagem nas etiquetas.')}" target="_blank" rel="noopener">{WAI} Quero o personagem</a></p></div>
+</div>
+<p class="note" style="margin-top:18px;text-align:center">Pedimos que a foto seja enviada por um adulto responsável. Usamos a imagem só para o seu pedido e apagamos depois da entrega. <a href="privacidade.html">Saiba mais</a>.</p></div></section>
+<section><div class="wrap"><div class="sec-h"><span class="tag">Como funciona</span><h2>É simples, rápido e 100% online</h2></div>{steps()}</div></section>
 <section><div class="wrap"><div class="sec-h"><span class="tag">Dúvidas</span><h2>Perguntas frequentes</h2></div>{faq(FAQ[:4])}<p style="text-align:center;margin-top:20px"><a class="btn ghost sm" href="duvidas.html">Ver todas as dúvidas</a></p></div></section>
 {cta_final()}''')
 
@@ -210,10 +223,10 @@ pages['privacidade.html'] = page('privacidade.html', 'Privacidade', 'Como a Etiq
 <section class="page-h"><div class="wrap"><span class="tag">LGPD</span><h1>Política de privacidade</h1></div></section>
 <section style="padding-top:10px"><div class="wrap"><div class="prose">
 <p class="note">Texto-base para revisão antes de publicar: preencha os dados de quem atende (nome ou razão social e contato).</p>
-<h2>Quais dados usamos</h2><p>Para criar as etiquetas, usamos apenas o nome (ou apelido) que você escolhe colocar nelas e o tema desejado. Não pedimos fotos, documentos nem outras informações da criança.</p>
+<h2>Quais dados usamos</h2><p>Para criar as etiquetas, usamos apenas o nome (ou apelido) que você escolhe colocar nelas e o tema desejado. Nos temas prontos, não pedimos fotos, documentos nem outras informações da criança. Se você escolher uma opção personalizada (etiquetas com a foto ou o desenho da criança, ou um personagem criado a partir da foto), vamos receber essa imagem, e só com a sua autorização.</p>
 <h2>Para que usamos</h2><p>Somente para criar e entregar o arquivo de etiquetas que você pediu e para falar com você sobre o pedido.</p>
 {PRIV_WHERE}
-<h2>Por quanto tempo guardamos</h2><p>Guardamos os dados do pedido apenas pelo tempo necessário para entregar e para corrigir eventuais erros. Você pode pedir a exclusão a qualquer momento pelo WhatsApp.</p>
+<h2>Por quanto tempo guardamos</h2><p>Guardamos os dados do pedido apenas pelo tempo necessário para entregar e para corrigir eventuais erros. As fotos e imagens enviadas nos pedidos personalizados são usadas só para esse pedido e apagadas depois da entrega. Não as usamos em anúncios, no site nem em portfólio sem a sua autorização por escrito. Você pode pedir a exclusão a qualquer momento pelo WhatsApp.</p>
 <h2>Crianças</h2><p>Os pedidos devem ser feitos por um adulto responsável pela criança ou com a autorização dos pais ou responsáveis.</p>
 <h2>Seus direitos</h2><p>Você pode pedir acesso, correção ou exclusão dos seus dados, conforme a Lei Geral de Proteção de Dados (LGPD), chamando no WhatsApp.</p>
 </div></div></section>''')

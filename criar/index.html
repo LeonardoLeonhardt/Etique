@@ -26,6 +26,8 @@ canvas{width:100%;height:auto;border:1px solid #e3e0f7;background:#fff}
 .info{margin-top:14px;font-size:14px;color:#5b5880}
 #fotobar{display:none;flex-wrap:wrap;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:14px 16px;margin-top:12px;box-shadow:0 8px 24px -16px #4b3cc0}
 #fotobar.on{display:flex}
+#thumbs canvas{width:52px;height:52px;border-radius:50%;border:3px solid transparent;cursor:pointer;background:#eee}
+#thumbs canvas.sel{border-color:#6d3ff5}
 #prev{width:120px;height:120px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px #0003;background:#eee;cursor:grab;touch-action:none}
 input[type=range]{width:180px}
 .hint{font-size:12px;color:#5b5880;font-weight:700;max-width:260px}
@@ -46,17 +48,18 @@ input[type=range]{width:180px}
   <span id="msg"></span>
 </div>
 <div class="bar" id="fotoini" style="margin-top:12px">
-  <label>Foto da criança (opcional)<input id="foto" type="file" accept="image/*"></label>
+  <label>Fotos da criança (opcional, pode escolher várias)<input id="foto" type="file" accept="image/*" multiple></label>
   <span class="hint">A foto fica só neste navegador, não é enviada a nenhum servidor. Peça autorização do responsável e apague o arquivo depois de entregar.</span>
 </div>
 <div id="fotobar">
+  <div id="thumbs" style="display:flex;gap:6px;flex-wrap:wrap;max-width:360px"></div>
   <canvas id="prev" width="240" height="240"></canvas>
   <label>Zoom<input id="fz" type="range" min="1" max="4" step="0.05" value="1.2"></label>
   <label>Esquerda ⟷ direita<input id="fx" type="range" min="-1" max="1" step="0.02" value="0"></label>
   <label>Cima ⟷ baixo<input id="fy" type="range" min="-1" max="1" step="0.02" value="-0.3"></label>
   <label class="chk"><input id="usafoto" type="checkbox" checked> Usar a foto nas etiquetas</label>
-  <button id="rmfoto" class="sec" type="button">Remover foto</button>
-  <span class="hint">Arraste a bolinha para centralizar o rosto. Dica: foto de frente, com boa luz.</span>
+  <button id="rm1" class="sec" type="button">Remover esta foto</button> <button id="rmfoto" class="sec" type="button">Remover todas</button>
+  <span class="hint">Clique numa miniatura para ajustar aquela foto. Arraste a bolinha para centralizar o rosto. As fotos se alternam nas etiquetas.</span>
 </div>
 <div class="pages">
   <div class="pg"><b>Folha 1 · médias e pequenas</b><canvas id="c1"></canvas></div>
@@ -209,17 +212,26 @@ input[type=range]{width:180px}
   }
   fillThemes();
   // foto (fica só no navegador)
-  var PH = { img: null, on: false, z: 1.2, x: 0, y: -0.3 };
-  function photoSquare(img, size) {
-    var side = Math.min(img.width, img.height) / PH.z;
-    var sx = (img.width - side) / 2 + PH.x * (img.width - side) / 2, sy = (img.height - side) / 2 + PH.y * (img.height - side) / 2;
+  var PH = { items: [], sel: 0, on: false };
+  function photoSquare(it) {
+    var img = it.img, side = Math.min(img.width, img.height) / it.z;
+    var sx = (img.width - side) / 2 + it.x * (img.width - side) / 2, sy = (img.height - side) / 2 + it.y * (img.height - side) / 2;
     sx = Math.max(0, Math.min(img.width - side, sx)); sy = Math.max(0, Math.min(img.height - side, sy));
     return [sx, sy, side];
   }
-  function drawPhoto(ctx, x, y, size) { var q = photoSquare(PH.img, size); ctx.drawImage(PH.img, q[0], q[1], q[2], q[2], x, y, size, size); }
+  function drawPhoto(ctx, x, y, size, it) { var q = photoSquare(it); ctx.drawImage(it.img, q[0], q[1], q[2], q[2], x, y, size, size); }
+  function pickPhoto(i) { return PH.items[i % PH.items.length]; }
+  function drawThumbs() {
+    var box = $('thumbs'); box.innerHTML = '';
+    PH.items.forEach(function (it, i) {
+      var c = document.createElement('canvas'); c.width = c.height = 104; var g = c.getContext('2d'); drawPhoto(g, 0, 0, 104, it);
+      if (i === PH.sel) c.className = 'sel'; c.addEventListener('click', function () { PH.sel = i; syncSliders(); drawThumbs(); drawPrev(); }); box.appendChild(c);
+    });
+  }
+  function syncSliders() { var it = PH.items[PH.sel]; if (!it) return; $('fz').value = it.z; $('fx').value = it.x; $('fy').value = it.y; }
   function drawPrev() {
     var c = $('prev'), g = c.getContext('2d'); g.clearRect(0, 0, 240, 240);
-    if (!PH.img) return; g.save(); g.beginPath(); g.arc(120, 120, 120, 0, 7); g.clip(); drawPhoto(g, 0, 0, 240); g.restore();
+    var it = PH.items[PH.sel]; if (!it) return; g.save(); g.beginPath(); g.arc(120, 120, 120, 0, 7); g.clip(); drawPhoto(g, 0, 0, 240, it); g.restore();
   }
 
   var cache = {};
@@ -268,7 +280,7 @@ input[type=range]{width:180px}
     var fs = ih * 1.18, fx = ix + ih * 0.02, fy = iy + (ih - fs) / 2;
     ctx.save(); rr(ctx, x, y, w, h, r); ctx.clip();
     if (PH.on) {
-      fs = h; fx = x; fy = y; drawPhoto(ctx, x, y, h);
+      fs = h; fx = x; fy = y; drawPhoto(ctx, x, y, h, pickPhoto(idx));
       ctx.fillStyle = '#fff'; ctx.fillRect(x + h - 0.3 * MM, y, 0.6 * MM, h); fs = h;
     } else drawFace(ctx, imgs[t.chars[idx % t.chars.length]], fx, fy, fs);
     ctx.restore();
@@ -293,7 +305,7 @@ input[type=range]{width:180px}
     var nC = t.chars.length, nTot = nC + t.objs.length, k = idx % nTot;
     if (PH.on && idx % 2 === 0) {
       var pr = R * 0.86; ctx.beginPath(); ctx.arc(cx, cy - R * 0.04, pr + 0.5 * MM, 0, 7); ctx.fillStyle = '#fff'; ctx.fill();
-      ctx.save(); ctx.beginPath(); ctx.arc(cx, cy - R * 0.04, pr, 0, 7); ctx.clip(); drawPhoto(ctx, cx - pr, cy - R * 0.04 - pr, pr * 2); ctx.restore();
+      ctx.save(); ctx.beginPath(); ctx.arc(cx, cy - R * 0.04, pr, 0, 7); ctx.clip(); drawPhoto(ctx, cx - pr, cy - R * 0.04 - pr, pr * 2, pickPhoto(idx >> 1)); ctx.restore();
       var ik = (t.icons || [0, 1])[(idx >> 1) % (t.icons || [0, 1]).length]; ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 0.6 * MM;
       drawIcon(ctx, ik, cx + R * 0.62, cy + R * 0.62, R * 0.8, t, imgs); ctx.shadowBlur = 0;
     } else if (k < nC) { var im = imgs[t.chars[k]], side = Math.min(im.width, im.height * 0.98), sx = (im.width - side) / 2, z = R * 2 * 1.08; ctx.drawImage(im, sx, 0, side, side, cx - z / 2, cy - z / 2 + R * 0.06, z, z); }
@@ -354,21 +366,27 @@ input[type=range]{width:180px}
   nome.addEventListener('keydown', function (e) { if (e.key === 'Enter') draw(); });
   sel.addEventListener('change', draw); corte.addEventListener('change', draw);
   para.addEventListener('change', function () { fillThemes(); draw(); });
-  function setPhoto(img) { PH.img = img; PH.on = !!img; $('fotobar').classList.toggle('on', !!img); $('usafoto').checked = !!img; drawPrev(); draw(); }
+  function refreshPhotos() { PH.on = PH.items.length > 0 && $('usafoto').checked; $('fotobar').classList.toggle('on', PH.items.length > 0); if (PH.sel >= PH.items.length) PH.sel = Math.max(0, PH.items.length - 1); syncSliders(); drawThumbs(); drawPrev(); draw(); }
   $('foto').addEventListener('change', function () {
-    var f = this.files && this.files[0]; if (!f) return; msg.textContent = 'Lendo foto…';
-    createImageBitmap(f, { imageOrientation: 'from-image' }).then(function (bm) {
-      var k = Math.min(1, 1400 / Math.max(bm.width, bm.height)), c = document.createElement('canvas'); c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k);
-      c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height); PH.z = 1.2; PH.x = 0; PH.y = -0.3; $('fz').value = 1.2; $('fx').value = 0; $('fy').value = -0.3; setPhoto(c);
-    }).catch(function () { msg.textContent = 'Não consegui abrir essa foto.'; });
+    var files = Array.prototype.slice.call(this.files || []); if (!files.length) return; msg.textContent = 'Lendo fotos…';
+    Promise.all(files.map(function (f) {
+      return createImageBitmap(f, { imageOrientation: 'from-image' }).then(function (bm) {
+        var k = Math.min(1, 1400 / Math.max(bm.width, bm.height)), c = document.createElement('canvas'); c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k);
+        c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height); return { img: c, z: 1.2, x: 0, y: -0.3 };
+      }).catch(function () { return null; });
+    })).then(function (arr) {
+      arr = arr.filter(Boolean); if (!arr.length) { msg.textContent = 'Não consegui abrir essas fotos.'; return; }
+      PH.sel = PH.items.length; PH.items = PH.items.concat(arr); $('usafoto').checked = true; $('foto').value = ''; refreshPhotos();
+    });
   });
-  ['fz', 'fx', 'fy'].forEach(function (id) { $(id).addEventListener('input', function () { PH.z = +$('fz').value; PH.x = +$('fx').value; PH.y = +$('fy').value; drawPrev(); }); $(id).addEventListener('change', draw); });
-  $('usafoto').addEventListener('change', function () { PH.on = this.checked && !!PH.img; draw(); });
-  $('rmfoto').addEventListener('click', function () { $('foto').value = ''; setPhoto(null); });
+  [['fz', 'z'], ['fx', 'x'], ['fy', 'y']].forEach(function (p) { $(p[0]).addEventListener('input', function () { var it = PH.items[PH.sel]; if (!it) return; it[p[1]] = +this.value; drawPrev(); }); $(p[0]).addEventListener('change', function () { drawThumbs(); draw(); }); });
+  $('usafoto').addEventListener('change', function () { PH.on = this.checked && PH.items.length > 0; draw(); });
+  $('rmfoto').addEventListener('click', function () { PH.items = []; refreshPhotos(); });
+  $('rm1').addEventListener('click', function () { PH.items.splice(PH.sel, 1); refreshPhotos(); });
   (function () { var d = null, pv = $('prev');
-    pv.addEventListener('pointerdown', function (e) { d = [e.clientX, e.clientY, PH.x, PH.y]; pv.setPointerCapture(e.pointerId); });
-    pv.addEventListener('pointermove', function (e) { if (!d) return; PH.x = Math.max(-1, Math.min(1, d[2] - (e.clientX - d[0]) / 60)); PH.y = Math.max(-1, Math.min(1, d[3] - (e.clientY - d[1]) / 60)); $('fx').value = PH.x; $('fy').value = PH.y; drawPrev(); });
-    pv.addEventListener('pointerup', function () { if (d) { d = null; draw(); } }); })();
+    pv.addEventListener('pointerdown', function (e) { var it = PH.items[PH.sel]; if (!it) return; d = [e.clientX, e.clientY, it.x, it.y]; pv.setPointerCapture(e.pointerId); });
+    pv.addEventListener('pointermove', function (e) { if (!d) return; var it = PH.items[PH.sel]; it.x = Math.max(-1, Math.min(1, d[2] - (e.clientX - d[0]) / 60)); it.y = Math.max(-1, Math.min(1, d[3] - (e.clientY - d[1]) / 60)); $('fx').value = it.x; $('fy').value = it.y; drawPrev(); });
+    pv.addEventListener('pointerup', function () { if (d) { d = null; drawThumbs(); draw(); } }); })();
   $('baixar').addEventListener('click', function () {
     if (busy) return; busy = true; $('baixar').disabled = true;
     draw().then(function () {

@@ -61,6 +61,18 @@
       + '<div class="f-small">' + rep(12, function (i) { return fl('sm', t, i % 4, n); }) + '</div>'
       + '<div class="f-round">' + rounds + '</div>';
   }
+  function fit() {
+    fol.querySelectorAll('.fl .nm').forEach(function (e) {
+      e.style.fontSize = ''; e.parentNode.classList.remove('noart');
+      var s = parseFloat(getComputedStyle(e).fontSize), k = 0;
+      var floor = e.parentNode.classList.contains('sm') ? 6.5 : 8;
+      while (e.scrollWidth > e.clientWidth + 0.5 && s > floor && k++ < 40) { s *= 0.94; e.style.fontSize = s + 'px'; }
+      if (e.scrollWidth > e.clientWidth + 0.5) { e.parentNode.classList.add('noart'); k = 0; s = Math.max(s, floor); while (e.scrollWidth > e.clientWidth + 0.5 && s > 4 && k++ < 40) { s *= 0.94; e.style.fontSize = s + 'px'; } }
+    });
+  }
+  if (window.ResizeObserver) new ResizeObserver(function () { fit(); }).observe(fol);
+  if (document.fonts) { document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', fit); document.fonts.ready && document.fonts.ready.then(fit); }
+  setTimeout(fit, 400); setTimeout(fit, 1200);
   function render() {
     var t = th(), n = (st.nome.trim() || 'Nome');
     var nf = Math.min(1, 8 / Math.max(n.length, 1));
@@ -68,6 +80,7 @@
     fol.style.setProperty('--bgimg', (t.hero && /\.jpe?g$/i.test(t.hero)) ? 'url(' + new URL('assets/temas/' + t.id + '/' + t.hero, location.href).href + ')' : 'none');
     fol.className = 'folha' + (st.fonte === 'l' ? ' fx2' : '') + (st.fonte === 'c' ? ' fxc' : '') + (st.fonte === 'u' ? ' up' : '') + (n.length > 9 ? ' long' : '');
     fol.innerHTML = folha(t, n);
+    fit();
     root.querySelectorAll('.th, .mini-th button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.t === st.tema); });
     var msg = 'Oi! Quero o kit de etiquetas escolares. Tema: ' + t.n + '.' + (st.nome.trim() ? ' Nome: ' + st.nome.trim() + '.' : '');
     go.href = 'https://wa.me/' + cfg.wa + '?text=' + encodeURIComponent(msg);

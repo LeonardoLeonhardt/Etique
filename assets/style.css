@@ -237,3 +237,5 @@ section{padding:56px 0}.kit{padding:24px}.etq{font-size:24px}.stage .etq{font-si
 .folha.fxc.long .fl.sm .nm{font-size:calc(1em*var(--nf,1))}
 
 .folha.fxc .fl.sm .nm{font-size:calc(.95em*var(--nf,1));padding:0 .3em 0 0;text-align:center}.folha.fxc .fl.sm .fa{height:112%}.folha.fxc .fl.sm{gap:.1em}
+
+.f-small{grid-template-columns:repeat(3,minmax(0,1fr))!important}.fl.noart .fa{display:none}.fl.sm{font-size:2.7cqw}

@@ -33,7 +33,7 @@ canvas{width:100%;height:auto;border:1px solid #e3e0f7;background:#fff}
 <p class="sub">Uso interno. Folha 1: médias e pequenas. Folha 2: grandes e redondas. Tamanho A4.</p>
 <div class="bar">
   <label>Tema<select id="tema"></select></label>
-  <label>Nome da criança<input id="nome" type="text" maxlength="16" placeholder="Ex.: Noah" autocomplete="off"></label>
+  <label>Nome da criança<input id="nome" type="text" maxlength="16" placeholder="Nome" autocomplete="off"></label>
   <label class="chk"><input id="corte" type="checkbox" checked> Linha de corte (guia)</label>
   <button id="gerar" class="sec" type="button">Atualizar prévia</button>
   <button id="baixar" type="button">Baixar PDF</button>
@@ -180,7 +180,7 @@ canvas{width:100%;height:auto;border:1px solid #e3e0f7;background:#fff}
 
   // ---------- ações ----------
   var busy = false;
-  function currentName() { return (nome.value.trim() || 'Noah'); }
+  function currentName() { return (nome.value.trim() || 'Nome'); }
   function draw() {
     var t = THEMES[sel.value];
     msg.textContent = 'Carregando…';

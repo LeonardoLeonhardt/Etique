@@ -44,14 +44,15 @@
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function rep(n, f) { var h = ''; for (var i = 0; i < n; i++) h += f(i); return h; }
   function folha(t, n) {
+    var photo = t.hero && /\.jpe?g$/i.test(t.hero);
     var hero = t.hero ? '<img src="assets/temas/' + t.id + '/' + t.hero + '" alt="">' : '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-' + t.id + '"/></svg>';
     var rounds = rep(4, function (i) { return '<div class="rd"><span class="fa">' + art(t, i) + '</span></div>'; })
       + '<div class="rd rn"><span class="nm">' + esc(n) + '</span>' + deco(0) + '</div>';
     return '<div class="f-head"><img class="f-logo" src="assets/logo.png" alt=""><span class="f-title">' + esc(t.n) + '</span></div>'
-      + '<div class="f-hero">' + hero + '</div>'
-      + '<div class="f-big">' + rep(5, function (i) { return fl('lg', t, i, n); }) + '</div>'
-      + '<div class="f-med">' + rep(5, function (i) { return fl('med', t, i, n); }) + '</div>'
-      + '<div class="f-small">' + rep(18, function (i) { return fl('sm', t, i % 6, n); }) + '</div>'
+      + '<div class="f-hero' + (photo ? ' ph' : '') + '">' + hero + '</div>'
+      + '<div class="f-big">' + rep(4, function (i) { return fl('lg', t, i, n); }) + '</div>'
+      + '<div class="f-med">' + rep(3, function (i) { return fl('med', t, i + 1, n); }) + '</div>'
+      + '<div class="f-small">' + rep(12, function (i) { return fl('sm', t, i % 4, n); }) + '</div>'
       + '<div class="f-round">' + rounds + '</div>';
   }
   function render() {

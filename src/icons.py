@@ -113,15 +113,22 @@ STARS2''',
 <path d="M10 58H24M11 66L24 62M90 58H76M89 66L76 62" stroke="#7C2D12" stroke-width="2.4" stroke-linecap="round"/>
 <circle cx="29" cy="64" r="4" fill="#FCA5A5" opacity=".7"/><circle cx="71" cy="64" r="4" fill="#FCA5A5" opacity=".7"/>''',
 }
+ICONS['pop'] = '''
+<path d="M18 62V48C18 28 32 16 50 16s32 12 32 32v14" stroke="#7C3AED" stroke-width="7" fill="none" stroke-linecap="round"/>
+<rect x="10" y="52" width="18" height="30" rx="8" fill="#EC4899" stroke="#BE185D" stroke-width="3"/>
+<rect x="72" y="52" width="18" height="30" rx="8" fill="#38BDF8" stroke="#0369A1" stroke-width="3"/>
+<path d="M44 40q6-8 12 0l-6 14z" fill="#FACC15"/>'''
 ICONS['espaco'] = ICONS['espaco'].replace('STARS', star(18, 24, 8) + star(84, 20, 6, '#FDE047') + star(86, 54, 5, '#A5B4FC'))
 ICONS['arcoiris'] = ICONS['arcoiris'].replace('STARS2', star(50, 14, 7) + star(14, 30, 5, '#FDE047'))
 
 # id, nome, cor A, cor B, destaque
 THEMES = [
+ ('gatinhos', 'Gatinhos e Casinha', '#E0F2FE', '#FCE7F3', '#EC4899'),
+ ('princesas', 'Reino Encantado', '#F5E9FF', '#FCE7F3', '#A855F7'),
+ ('pop', 'Pop e Música', '#E0E7FF', '#FAE8FF', '#9333EA'),
  ('unicornio', 'Unicórnio', '#F5E9FF', '#FFE4F3', '#A855F7'),
  ('dinossauros', 'Dinossauros', '#DCFCE7', '#ECFCCB', '#16A34A'),
  ('futebol', 'Futebol', '#E0F2FE', '#DCFCE7', '#0EA5E9'),
- ('princesas', 'Realeza', '#FCE7F3', '#FEF3C7', '#EC4899'),
  ('games', 'Games', '#E0E7FF', '#EDE9FE', '#6366F1'),
  ('espaco', 'Espaço', '#DBEAFE', '#E0E7FF', '#1D4ED8'),
  ('oceano', 'Oceano', '#CFFAFE', '#E0F2FE', '#0891B2'),
@@ -129,5 +136,4 @@ THEMES = [
  ('flores', 'Jardim', '#FCE7F3', '#FEF9C3', '#DB2777'),
  ('robos', 'Robôs', '#E2E8F0', '#CFFAFE', '#0D9488'),
  ('arcoiris', 'Arco-íris', '#FEF9C3', '#FCE7F3', '#F59E0B'),
- ('gatinhos', 'Gatinhos', '#FFEDD5', '#FEF3C7', '#F97316'),
 ]

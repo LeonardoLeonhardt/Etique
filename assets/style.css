@@ -187,3 +187,12 @@ section{padding:56px 0}.kit{padding:24px}.etq{font-size:24px}.stage .etq{font-si
 @media(max-width:520px){.th img{width:76px;height:76px}}
 
 .f-big{justify-content:space-between}.f-big .fl.lg{height:1.9em}.fl.sm .nm{font-size:calc(.86em*var(--nf,1))}
+
+/* nova estrutura (folha quase quadrada, como nas artes) */
+.folha{aspect-ratio:707/724;grid-template-columns:54fr 46fr;grid-template-rows:auto auto 1fr auto}
+.f-head{grid-row:1}.f-hero{grid-row:2}.f-big{grid-row:2}.f-med{grid-row:3}.f-small{grid-row:3;grid-template-columns:repeat(4,1fr);align-content:start}
+.f-hero.ph{padding:0;background:#fff}.f-hero.ph img{object-fit:cover;width:100%;height:100%;border-radius:inherit}
+.fl.lg{font-size:4.8cqw;height:1.9em}.fl.med{font-size:3.7cqw;height:1.7em}.fl.sm{font-size:2.1cqw;height:1.6em}
+.f-med{gap:1cqw;justify-content:flex-start}.f-big{gap:1.2cqw}.f-small{gap:.8cqw}
+.f-title{font-size:4.2cqw}.f-logo{height:7cqw}
+.rd{max-width:17.5cqw}

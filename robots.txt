@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://etiquetas.vlumistudio.com.br/sitemap.xml

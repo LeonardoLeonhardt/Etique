@@ -11,7 +11,7 @@ QTY = 80                      # etiquetas por kit
 SITE_URL = 'https://etique.vlumistudio.com.br'
 PIXEL_ID = ''                 # ID do pixel da Meta (só números). Vazio = pixel e aviso de cookies desligados
 DOMAIN_VERIFY = ''            # código de verificação de domínio da Meta (opcional)
-ASSET_V = '20261227zp'         # mude este valor a cada alteração de CSS/JS, para o celular não usar arquivo antigo
+ASSET_V = '20261227zq'         # mude este valor a cada alteração de CSS/JS, para o celular não usar arquivo antigo
 # --------------------------------------------------------------------------
 
 WA_PATH = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z'
@@ -44,6 +44,8 @@ def scan_art():
                     'arts': [f for f in ok if re.match(r'^a\d+\.', f.lower())]}
     return out
 ART = scan_art()
+ART['personalizado'] = {'hero': '', 'icone': '', 'arts': []}
+PERS = ('personalizado', 'Personalizado', '#EDE9FE', '#FCE7F3', '#8B5CF6')
 
 def tico(tid, cls=''):
     """Ícone do tema: usa assets/temas/<tema>/icone.* se existir; senão a ilustração provisória."""
@@ -54,6 +56,9 @@ def tico(tid, cls=''):
 
 def sprite():
     s = ''.join(f'<symbol id="t-{i}" viewBox="0 0 100 100">{ICONS[i]}</symbol>' for i, *_ in THEMES)
+    s += ('<symbol id="t-personalizado" viewBox="0 0 100 100"><circle cx="50" cy="38" r="20" fill="#fff3c4" stroke="#ffc83d" stroke-width="5"/>'
+          '<path d="M14 92c4-21 19-30 36-30s32 9 36 30z" fill="#ffe1ea" stroke="#ff6b8a" stroke-width="5" stroke-linejoin="round"/>'
+          '<path d="M80 8l3.400 8.600 8.600 3.400-8.600 3.400L80 32l-3.400-8.600-8.600-3.400 8.600-3.400z" fill="#27cfa0"/></symbol>')
     s += ('<symbol id="d-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.800-8 11-8 11z"/></symbol>'
           '<symbol id="d-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.500l2.900 6 6.600.9-4.800 4.600 1.200 6.500L12 17.400l-5.900 3.100 1.200-6.500L2.500 9.400l6.600-.9z"/></symbol>'
           '<symbol id="d-paw" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="12" cy="16" rx="5" ry="4"/><ellipse cx="5.500" cy="10.500" rx="2" ry="2.600"/><ellipse cx="9.500" cy="6.500" rx="2" ry="2.700"/><ellipse cx="14.500" cy="6.500" rx="2" ry="2.700"/><ellipse cx="18.500" cy="10.500" rx="2" ry="2.600"/></g></symbol>')
@@ -70,7 +75,7 @@ NAV = [('index.html', 'Início'), ('temas.html', 'Temas'), ('como-funciona.html'
 
 def page(fname, title, desc, body, og=True, extra_head=''):
     nav = ''.join(f'<a href="{h}"{" class=on aria-current=page" if h == fname else ""}>{t}</a>' for h, t in NAV)
-    cfg = json.dumps({'wa': WA, 'pixel': PIXEL_ID, 'themes': [{'id': i, 'n': n, 'a': a, 'b': b, 'c': c, 'cat': cat(i), **ART[i]} for i, n, a, b, c in THEMES]}, ensure_ascii=False)
+    cfg = json.dumps({'wa': WA, 'pixel': PIXEL_ID, 'themes': [{'id': i, 'n': n, 'a': a, 'b': b, 'c': c, 'cat': cat(i), **ART[i]} for i, n, a, b, c in THEMES + [PERS]]}, ensure_ascii=False)
     full_title = f'{title} | {BRAND}' if fname != 'index.html' else f'{BRAND}: etiquetas escolares personalizadas com o nome da criança'
     return f'''<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -100,6 +105,8 @@ COOKIE_LINK = '<a href="#" id="ck-open">Preferências de cookies</a>'
 
 def th_cards(link_index=False):
     out = ''
+    pi, pn, pa, pb, pc = PERS
+    out += f'<a class="th" href="{"index.html?tema=personalizado#previa" if link_index else "#previa"}" data-tema="{pi}" data-t="{pi}" data-cat="all" style="--a:{pa};--b:{pb};--c:{pc}">{tico(pi)}{pn}</a>'
     for i, n, a, b, c in THEMES:
         href = f'index.html?tema={i}#previa' if link_index else '#previa'
         out += f'<a class="th" href="{href}" data-tema="{i}" data-t="{i}" data-cat="{cat(i)}" style="--a:{a};--b:{b};--c:{c}">{tico(i)}{n}</a>'
@@ -119,8 +126,9 @@ def benefits():
 
 LAB = '''<div class="lab" id="lab"><div class="panel">
 <label class="t" for="nome">1. Nome da criança</label><input id="nome" type="text" maxlength="16" placeholder="Ex.: Louise" autocomplete="off" style="margin-bottom:18px">
-<span class="t" style="display:block;font-weight:800;margin-bottom:8px">2. Tema</span>''' + tabs() + '''<div class="mini-th">''' + ''.join(f'<button type="button" data-t="{i}" data-cat="{cat(i)}" aria-pressed="false" style="--a:{a};--b:{b};--c:{c}">{tico(i)}{n}</button>' for i, n, a, b, c in THEMES) + f'''</div>
+<span class="t" style="display:block;font-weight:800;margin-bottom:8px">2. Tema</span>''' + tabs() + '''<div class="mini-th">''' + ''.join(f'<button type="button" data-t="{i}" data-cat="{"all" if i == "personalizado" else cat(i)}" aria-pressed="false" style="--a:{a};--b:{b};--c:{c}">{tico(i)}{n}</button>' for i, n, a, b, c in [PERS] + THEMES) + f'''</div>
 
+<p id="pers-note" class="note" hidden style="margin:0 0 14px">Escolha <b>Personalizado</b> para usar uma foto, um desenho ou transformar seu filho em personagem. Mande a imagem pelo WhatsApp e mostramos a prévia antes de pagar. <a href="#personalizado">Ver as opções</a></p>
 <a id="go" class="btn wa" href="{wa()}" target="_blank" rel="noopener" style="width:100%">{WAI} Quero este kit no WhatsApp</a></div>
 <div class="out"><div class="folha" id="folha" aria-live="polite" aria-label="Exemplo de folha de etiquetas"></div><small>Exemplo ilustrativo. A prévia final é enviada pelo WhatsApp antes do pagamento.</small></div></div>'''
 
@@ -181,7 +189,7 @@ pages['index.html'] = page('index.html', '', f'Etiquetas escolares personalizada
 {cta_final()}''')
 
 # ---------------- TEMAS ----------------
-cards = ''
+cards = f'<div class="box" data-cat="all" style="background:linear-gradient(150deg,#ede9fe,#fce7f3);border:0;text-align:center">{tico("personalizado","tc")}<h3 style="margin:6px 0 12px">Personalizado</h3><p>Com a imagem que você quiser, ou o seu filho vira um personagem.</p><p style="margin-top:14px"><a class="btn sm" href="index.html?tema=personalizado#previa">Ver como fica</a></p></div>'
 for i, n, a, b, c in THEMES:
     cards += f'<div class="box" data-cat="{cat(i)}" style="background:linear-gradient(150deg,{a},{b});border:0;text-align:center">{tico(i,"tc")}<h3 style="margin:6px 0 12px">{n}</h3>{etq(i,"Nome","mini")}<p style="margin-top:14px"><a class="btn sm" href="index.html?tema={i}#previa">Ver com o nome da criança</a></p></div>'
 pages['temas.html'] = page('temas.html', 'Temas', f'Veja os {len(THEMES)} temas de etiquetas escolares: unicórnio, dinossauros, futebol, espaço, games, oceano e mais. Artes originais para meninos e meninas.', f'''

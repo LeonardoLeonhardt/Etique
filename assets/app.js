@@ -68,6 +68,7 @@
     robos: [['#7DD3FC', '#F0F9FF'], ['#FDE047', '#FEFCE8'], ['#A5B4FC', '#EEF2FF'], ['#86EFAC', '#F0FDF4']],
     arcoiris: [['#F9A8D4', '#FDF2F8'], ['#FDE68A', '#FFFBEB'], ['#BAE6FD', '#F0F9FF'], ['#DDD6FE', '#F5F3FF']],
     unicornio: [['#F9A8D4', '#FDF2F8'], ['#FDE68A', '#FFFBEB'], ['#DDD6FE', '#F5F3FF'], ['#BAE6FD', '#F0F9FF']],
+    personalizado: [['#DDD6FE', '#F5F3FF'], ['#FBCFE8', '#FFF1F7'], ['#FDE68A', '#FFFBEB'], ['#BAE6FD', '#F0F9FF']],
     pop: [['#7DD3FC', '#E0F2FE'], ['#FDBA74', '#FFEDD5'], ['#BEF264', '#ECFCCB'], ['#C4B5FD', '#FAE8FF']]
   };
   function pal(t, i) { var p = (PAL[t.id] || [[t.a, '#fff'], [t.b, '#fff'], [t.a, t.b], [t.b, '#fff']])[i % 4]; return '--l1:' + p[0] + ';--l2:' + p[1]; }
@@ -113,7 +114,9 @@
     if (cap2) cap2.textContent = 'Sua prévia: ' + t.n + (st.nome.trim() ? ' · ' + st.nome.trim() : '');
     fit();
     root.querySelectorAll('.th, .mini-th button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.t === st.tema); });
-    var msg = 'Oi! Quero o kit de etiquetas escolares. Tema: ' + t.n + '.' + (st.nome.trim() ? ' Nome: ' + st.nome.trim() + '.' : '');
+    var pn = document.getElementById('pers-note'); if (pn) pn.hidden = t.id !== 'personalizado';
+    var msg = t.id === 'personalizado' ? 'Oi! Quero etiquetas personalizadas (com uma imagem minha ou com meu filho virando personagem).' + (st.nome.trim() ? ' Nome: ' + st.nome.trim() + '.' : '')
+      : 'Oi! Quero o kit de etiquetas escolares. Tema: ' + t.n + '.' + (st.nome.trim() ? ' Nome: ' + st.nome.trim() + '.' : '');
     go.href = 'https://wa.me/' + cfg.wa + '?text=' + encodeURIComponent(msg);
     if (wa2) wa2.href = go.href;
   }
@@ -132,7 +135,7 @@
       btn.addEventListener('click', function () {
         var c = btn.dataset.c;
         tb.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === btn); });
-        if (target) Array.prototype.forEach.call(target.children, function (el) { el.hidden = !!c && el.dataset.cat !== c; });
+        if (target) Array.prototype.forEach.call(target.children, function (el) { el.hidden = !!c && el.dataset.cat !== c && el.dataset.cat !== 'all'; });
       });
     });
   });

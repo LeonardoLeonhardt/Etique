@@ -50,6 +50,7 @@
     dinossauros: [['#86EFAC', '#F0FDF4'], ['#FDBA74', '#FFF7ED'], ['#93C5FD', '#EFF6FF'], ['#C4B5FD', '#F5F3FF']],
     carros: [['#FCA5A5', '#FEF2F2'], ['#FDE047', '#FEFCE8'], ['#93C5FD', '#EFF6FF'], ['#86EFAC', '#F0FDF4']],
     oceano: [['#7DD3FC', '#F0F9FF'], ['#86EFAC', '#F0FDF4'], ['#FDBA74', '#FFF7ED'], ['#C4B5FD', '#F5F3FF']],
+    pandinha: [['#F9A8D4', '#FDF2F8'], ['#FBCFE8', '#FFF1F7'], ['#F5D0FE', '#FDF4FF'], ['#FECDD3', '#FFF1F2']],
     pop: [['#7DD3FC', '#E0F2FE'], ['#FDBA74', '#FFEDD5'], ['#BEF264', '#ECFCCB'], ['#C4B5FD', '#FAE8FF']]
   };
   function pal(t, i) { var p = (PAL[t.id] || [[t.a, '#fff'], [t.b, '#fff'], [t.a, t.b], [t.b, '#fff']])[i % 4]; return '--l1:' + p[0] + ';--l2:' + p[1]; }

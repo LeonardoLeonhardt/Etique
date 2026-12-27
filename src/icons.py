@@ -128,6 +128,7 @@ ICONS['escola'] = '''
 <rect x="40" y="60" width="20" height="30" rx="2" fill="#2563EB"/><circle cx="50" cy="38" r="7" fill="#fff" stroke="#B45309" stroke-width="2"/>'''
 ICONS['escola2'] = ICONS['escola']
 ICONS['exploradores'] = ICONS['escola']
+ICONS['pandinha'] = ICONS['escola']
 ICONS['espaco'] = ICONS['espaco'].replace('STARS', star(18, 24, 8) + star(84, 20, 6, '#FDE047') + star(86, 54, 5, '#A5B4FC'))
 ICONS['arcoiris'] = ICONS['arcoiris'].replace('STARS2', star(50, 14, 7) + star(14, 30, 5, '#FDE047'))
 
@@ -145,6 +146,7 @@ THEMES = [
  ('dinossauros', 'Dinossauros', '#DCFCE7', '#ECFCCB', '#16A34A'),
  ('carros', 'Carros', '#FEE2E2', '#FFEDD5', '#EF4444'),
  ('oceano', 'Oceano', '#CFFAFE', '#E0F2FE', '#0891B2'),
+ ('pandinha', 'Pandinha Bailarina', '#FCE7F3', '#FFE4E6', '#DB2777'),
  ('unicornio', 'Unicórnio', '#F5E9FF', '#FFE4F3', '#A855F7'),
  ('games', 'Games', '#E0E7FF', '#EDE9FE', '#6366F1'),
  ('flores', 'Jardim', '#FCE7F3', '#FEF9C3', '#DB2777'),

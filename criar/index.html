@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Gerador de PDF (uso interno)</title>
+<style>
+@font-face{font-family:'Lobster Two';font-weight:700;font-style:italic;src:url(../assets/fonts/lobster-two-latin-700-italic.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:800;src:url(../assets/fonts/nunito-latin-800-normal.woff2) format('woff2')}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:#f4f2ff;color:#1b1840}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:24px;margin:0 0 4px}.sub{color:#5b5880;margin:0 0 18px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:#fff;border-radius:16px;padding:16px;box-shadow:0 8px 24px -16px #4b3cc0}
+label{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:13px}
+input[type=text],select{font:700 16px Nunito,sans-serif;padding:10px 12px;border:2px solid #d9d5f5;border-radius:12px;min-width:200px}
+.chk{flex-direction:row;align-items:center;gap:8px;padding-bottom:10px}
+button{font:800 16px Nunito,sans-serif;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;background:#6d3ff5;color:#fff}
+button.sec{background:#fff;color:#6d3ff5;border:2px solid #6d3ff5}
+button:disabled{opacity:.5;cursor:wait}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:18px}
+.pg{background:#fff;border-radius:16px;padding:12px;box-shadow:0 8px 24px -16px #4b3cc0}
+.pg b{display:block;margin-bottom:8px}
+canvas{width:100%;height:auto;border:1px solid #e3e0f7;background:#fff}
+.info{margin-top:14px;font-size:14px;color:#5b5880}
+#msg{margin-left:6px;font-weight:700;color:#5b5880}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Gerador de PDF das etiquetas</h1>
+<p class="sub">Uso interno. Folha 1: médias e pequenas. Folha 2: grandes e redondas. Tamanho A4.</p>
+<div class="bar">
+  <label>Tema<select id="tema"></select></label>
+  <label>Nome da criança<input id="nome" type="text" maxlength="16" placeholder="Ex.: Noah" autocomplete="off"></label>
+  <label class="chk"><input id="corte" type="checkbox" checked> Linha de corte (guia)</label>
+  <button id="gerar" class="sec" type="button">Atualizar prévia</button>
+  <button id="baixar" type="button">Baixar PDF</button>
+  <span id="msg"></span>
+</div>
+<div class="pages">
+  <div class="pg"><b>Folha 1 · médias e pequenas</b><canvas id="c1"></canvas></div>
+  <div class="pg"><b>Folha 2 · grandes e redondas</b><canvas id="c2"></canvas></div>
+</div>
+<p class="info">Medidas: média 5,0 × 1,5 cm (30) · pequena 3,5 × 1,0 cm (40) · grande 7,0 × 2,0 cm (16) · redonda 2,5 cm (21). Margem de 1 cm, espaço de 2,5 mm entre etiquetas. Ao imprimir, escolha tamanho real (100%), sem ajustar à página.</p>
+</div>
+<script src="vendor/pdf-lib.min.js"></script>
+<script>
+(function () {
+  // ---------- configuração (mude aqui) ----------
+  var DPI = 300, MM = DPI / 25.4;
+  var PAGE_W = 210, PAGE_H = 297, MARGIN = 10, GAP = 2.5, GROUP_GAP = 5;
+  var SIZES = {
+    media:   { w: 50, h: 15, cols: 3, rows: 10 },
+    pequena: { w: 35, h: 10, cols: 5, rows: 8 },
+    grande:  { w: 70, h: 20, cols: 2, rows: 8 },
+    redonda: { d: 25, cols: 7, rows: 3 }
+  };
+  var THEMES = {
+    escola: {
+      nome: 'Turminha Azul', ink: '#1e2a78', accent: '#2563eb', pecas: 'pecas/escola/',
+      chars: ['cachorro', 'tigre', 'urso', 'coelha', 'guaxinim'],
+      objs: ['livros', 'lapis', 'bola', 'controle', 'escola'],
+      pal: [['#93C5FD', '#EFF6FF'], ['#FDBA74', '#FFF7ED'], ['#FDE68A', '#FFFBEB'], ['#BAE6FD', '#F0F9FF']]
+    }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var sel = $('tema'), nome = $('nome'), corte = $('corte'), msg = $('msg');
+  Object.keys(THEMES).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = THEMES[k].nome; sel.appendChild(o); });
+
+  var cache = {};
+  function loadImg(src) {
+    if (cache[src]) return cache[src];
+    cache[src] = new Promise(function (res, rej) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = function () { rej(new Error('Não achei ' + src)); }; i.src = src; });
+    return cache[src];
+  }
+  function loadTheme(t) {
+    var names = t.chars.concat(t.objs), imgs = {};
+    return Promise.all(names.map(function (n) { return loadImg(t.pecas + n + '.png').then(function (i) { imgs[n] = i; }); })).then(function () { return imgs; });
+  }
+
+  // ---------- desenho ----------
+  function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function heart(ctx, cx, cy, s, col) { ctx.fillStyle = col; ctx.beginPath(); var t = s * 0.3; ctx.moveTo(cx, cy + s * 0.45); ctx.bezierCurveTo(cx - s * 0.9, cy - s * 0.05, cx - s * 0.45, cy - s * 0.65, cx, cy - s * 0.2); ctx.bezierCurveTo(cx + s * 0.45, cy - s * 0.65, cx + s * 0.9, cy - s * 0.05, cx, cy + s * 0.45); ctx.fill(); }
+  function star(ctx, cx, cy, s, col) { ctx.fillStyle = col; ctx.beginPath(); for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? s * 0.22 : s * 0.5; ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); } ctx.closePath(); ctx.fill(); }
+  function paw(ctx, cx, cy, s, col) { ctx.fillStyle = col; function o(x, y, rx, ry) { ctx.beginPath(); ctx.ellipse(cx + x * s, cy + y * s, rx * s, ry * s, 0, 0, 7); ctx.fill(); } o(0, 0.13, 0.27, 0.22); o(-0.3, -0.12, 0.1, 0.14); o(-0.1, -0.3, 0.1, 0.14); o(0.1, -0.3, 0.1, 0.14); o(0.3, -0.12, 0.1, 0.14); }
+  function drawIcon(ctx, kind, cx, cy, s, t, imgs) {
+    if (kind === 0) heart(ctx, cx, cy, s, t.accent);
+    else if (kind === 1) star(ctx, cx, cy, s, '#f5b50a');
+    else if (kind === 2) paw(ctx, cx, cy, s, t.accent);
+    else { var im = imgs[t.objs[(kind - 3) % t.objs.length]], k = Math.min(s / im.width, s / im.height); ctx.drawImage(im, cx - im.width * k / 2, cy - im.height * k / 2, im.width * k, im.height * k); }
+  }
+  function fitText(ctx, txt, maxW, maxH, family) {
+    var s = maxH; ctx.font = 'italic 700 ' + s + 'px ' + family;
+    while (ctx.measureText(txt).width > maxW && s > 8) { s *= 0.94; ctx.font = 'italic 700 ' + s + 'px ' + family; }
+    return s;
+  }
+  // rosto: recorte quadrado do topo da imagem (cabeça), com leve transbordo
+  function drawFace(ctx, im, x, y, size) {
+    var side = Math.min(im.width, im.height * 0.98);
+    var sx = (im.width - side) / 2;
+    ctx.drawImage(im, sx, 0, side, side, x, y, size, size);
+  }
+  function pill(ctx, x, y, w, h, kind, idx, name, t, imgs, cutline) {
+    var b = (kind === 'pequena' ? 0.45 : 0.6) * MM, r = h / 2;
+    var p = t.pal[idx % t.pal.length];
+    ctx.save();
+    rr(ctx, x, y, w, h, r); ctx.fillStyle = '#fff'; ctx.fill();
+    var ix = x + b, iy = y + b, iw = w - 2 * b, ih = h - 2 * b;
+    var g = ctx.createLinearGradient(ix, 0, ix + iw, 0); g.addColorStop(0, p[0]); g.addColorStop(1, p[1]);
+    rr(ctx, ix, iy, iw, ih, ih / 2); ctx.fillStyle = g; ctx.fill();
+    // rosto
+    var fs = ih * 1.18, fx = ix + ih * 0.02, fy = iy + (ih - fs) / 2;
+    ctx.save(); rr(ctx, x, y, w, h, r); ctx.clip();
+    drawFace(ctx, imgs[t.chars[idx % t.chars.length]], fx, fy, fs);
+    ctx.restore();
+    // ícone à direita
+    var showIcon = true, is = ih * 0.62, icx = ix + iw - ih * 0.62, icy = iy + ih / 2;
+    if (showIcon) drawIcon(ctx, kind === 'pequena' ? (idx % 2) : (idx % 8), icx, icy, is, t, imgs);
+    // nome
+    var tx0 = fx + fs + ih * 0.05, tx1 = icx - is * 0.7, fam = "'Lobster Two',cursive";
+    ctx.fillStyle = t.ink; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+    var fsz = fitText(ctx, name, tx1 - tx0, ih * 0.78, fam);
+    ctx.fillText(name, (tx0 + tx1) / 2, iy + ih / 2 + fsz * 0.04);
+    ctx.restore();
+    if (cutline) { ctx.save(); ctx.strokeStyle = '#9aa0b4'; ctx.lineWidth = 0.15 * MM; ctx.setLineDash([1.2 * MM, 0.8 * MM]); rr(ctx, x, y, w, h, r); ctx.stroke(); ctx.restore(); }
+  }
+  function round(ctx, x, y, d, idx, name, t, imgs, cutline) {
+    var cx = x + d / 2, cy = y + d / 2, b = 1.0 * MM, p = t.pal[idx % t.pal.length];
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, d / 2, 0, 7); ctx.fillStyle = '#fff'; ctx.fill();
+    var R = d / 2 - b; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fillStyle = p[0]; ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.clip();
+    var g = ctx.createRadialGradient(cx, cy - R * 0.3, R * 0.1, cx, cy, R); g.addColorStop(0, p[1]); g.addColorStop(1, p[0]); ctx.fillStyle = g; ctx.fillRect(x, y, d, d);
+    var nC = t.chars.length, nTot = nC + t.objs.length, k = idx % nTot;
+    if (k < nC) { var im = imgs[t.chars[k]], side = Math.min(im.width, im.height * 0.98), sx = (im.width - side) / 2, z = R * 2 * 1.08; ctx.drawImage(im, sx, 0, side, side, cx - z / 2, cy - z / 2 + R * 0.06, z, z); }
+    else { var o = imgs[t.objs[k - nC]], z2 = R * 1.45, kk = Math.min(z2 / o.width, z2 / o.height); ctx.drawImage(o, cx - o.width * kk / 2, cy - o.height * kk / 2, o.width * kk, o.height * kk); }
+    ctx.restore();
+    ctx.restore();
+    if (cutline) { ctx.save(); ctx.strokeStyle = '#9aa0b4'; ctx.lineWidth = 0.15 * MM; ctx.setLineDash([1.2 * MM, 0.8 * MM]); ctx.beginPath(); ctx.arc(cx, cy, d / 2, 0, 7); ctx.stroke(); ctx.restore(); }
+  }
+  function grid(ctx, kind, y0mm, name, t, imgs, cut) {
+    var s = SIZES[kind], w = (s.w || s.d) * MM, h = (s.h || s.d) * MM, gap = GAP * MM, n = 0;
+    var totalW = s.cols * w + (s.cols - 1) * gap, x0 = (PAGE_W * MM - totalW) / 2, y0 = y0mm * MM;
+    for (var r = 0; r < s.rows; r++) for (var c = 0; c < s.cols; c++) {
+      var x = x0 + c * (w + gap), y = y0 + r * (h + gap);
+      if (kind === 'redonda') round(ctx, x, y, w, n, name, t, imgs, cut); else pill(ctx, x, y, w, h, kind, n, name, t, imgs, cut);
+      n++;
+    }
+    return s.rows * (s.h || s.d) + (s.rows - 1) * GAP;
+  }
+  function renderSheets(t, imgs, name, cut, cv1, cv2) {
+    var W = Math.round(PAGE_W * MM), H = Math.round(PAGE_H * MM);
+    [cv1, cv2].forEach(function (cv) { cv.width = W; cv.height = H; var c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); });
+    var c1 = cv1.getContext('2d'), c2 = cv2.getContext('2d');
+    var h1 = grid(c1, 'media', MARGIN, name, t, imgs, cut);
+    grid(c1, 'pequena', MARGIN + h1 + GROUP_GAP, name, t, imgs, cut);
+    var h2 = grid(c2, 'grande', MARGIN, name, t, imgs, cut);
+    grid(c2, 'redonda', MARGIN + h2 + GROUP_GAP, name, t, imgs, cut);
+  }
+
+  // ---------- ações ----------
+  var busy = false;
+  function currentName() { return (nome.value.trim() || 'Noah'); }
+  function draw() {
+    var t = THEMES[sel.value];
+    msg.textContent = 'Carregando…';
+    return Promise.all([loadTheme(t), document.fonts.load("italic 700 40px 'Lobster Two'")]).then(function (r) {
+      renderSheets(t, r[0], currentName(), corte.checked, $('c1'), $('c2'));
+      msg.textContent = 'Prévia pronta (' + currentName() + ').';
+    }).catch(function (e) { msg.textContent = 'Erro: ' + e.message; throw e; });
+  }
+  $('gerar').addEventListener('click', draw);
+  nome.addEventListener('keydown', function (e) { if (e.key === 'Enter') draw(); });
+  sel.addEventListener('change', draw); corte.addEventListener('change', draw);
+  $('baixar').addEventListener('click', function () {
+    if (busy) return; busy = true; $('baixar').disabled = true;
+    draw().then(function () {
+      msg.textContent = 'Montando PDF…';
+      var PDFLib = window.PDFLib;
+      return PDFLib.PDFDocument.create().then(function (doc) {
+        var jobs = ['c1', 'c2'].map(function (id) { return fetch($(id).toDataURL('image/jpeg', 0.94)).then(function (r) { return r.arrayBuffer(); }); });
+        return Promise.all(jobs).then(function (bufs) {
+          return Promise.all(bufs.map(function (b) { return doc.embedJpg(b); })).then(function (imgs) {
+            imgs.forEach(function (im) { var pg = doc.addPage([595.276, 841.89]); pg.drawImage(im, { x: 0, y: 0, width: 595.276, height: 841.89 }); });
+            return doc.save();
+          });
+        });
+      });
+    }).then(function (bytes) {
+      var blob = new Blob([bytes], { type: 'application/pdf' }), a = document.createElement('a');
+      var slug = currentName().toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'etiquetas';
+      a.href = URL.createObjectURL(blob); a.download = 'etiquetas-' + slug + '.pdf'; document.body.appendChild(a); a.click(); a.remove();
+      msg.textContent = 'PDF baixado.';
+    }).catch(function (e) { msg.textContent = 'Erro: ' + e.message; }).then(function () { busy = false; $('baixar').disabled = false; });
+  });
+  draw();
+})();
+</script>
+</body>
+</html>

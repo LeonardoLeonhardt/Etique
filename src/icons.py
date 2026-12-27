@@ -149,7 +149,7 @@ THEMES = [
  ('pandinha', 'Pandinha Bailarina', '#FCE7F3', '#FFE4E6', '#DB2777'),
  ('games', 'Games', '#E0E7FF', '#EDE9FE', '#6366F1'),
  ('flores', 'Jardim', '#FCE7F3', '#FEF9C3', '#DB2777'),
- ('unicornio', 'Unicórnio', '#F5E9FF', '#FFE4F3', '#A855F7'),
  ('robos', 'Robôs', '#E2E8F0', '#CFFAFE', '#0D9488'),
  ('arcoiris', 'Arco-íris', '#FEF9C3', '#FCE7F3', '#F59E0B'),
+ ('unicornio', 'Unicórnio', '#F5E9FF', '#FFE4F3', '#A855F7'),
 ]

@@ -31,6 +31,10 @@
   var q = new URLSearchParams(location.search), qt = q.get('tema');
   if (qt && T.some(function (t) { return t.id === qt; })) st.tema = qt;
   var inp = root.querySelector('#nome'), fol = root.querySelector('#folha'), go = root.querySelector('#go'), fol2 = document.getElementById('folha2'), cap2 = document.getElementById('kitcap'), wa2 = document.getElementById('kitwa');
+  var NF = ['Louise', 'Alice', 'Helena', 'Valentina', 'Maria', 'Sofia', 'Laura', 'Isabela', 'Manuela', 'Cecília', 'Lara', 'Júlia', 'Beatriz', 'Luna', 'Aurora'];
+  var NM = ['Noah', 'Miguel', 'Theo', 'Arthur', 'Davi', 'Heitor', 'Gael', 'Bernardo', 'Lucas', 'Enzo', 'Pedro', 'Benício', 'Samuel', 'Gabriel', 'Joaquim'];
+  var exF = NF[Math.floor(Math.random() * NF.length)], exM = NM[Math.floor(Math.random() * NM.length)];
+  function exName(t) { return t.cat === 'm' ? exM : t.cat === 'f' ? exF : (exF.length % 2 ? exF : exM); }
   function th() { return T.filter(function (t) { return t.id === st.tema; })[0]; }
   function art(t, i) {
     if (t.arts && t.arts.length) return '<img src="assets/temas/' + t.id + '/' + t.arts[i % t.arts.length] + '" alt="">';
@@ -90,8 +94,9 @@
   if (document.fonts) { document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', fit); document.fonts.ready && document.fonts.ready.then(fit); }
   setTimeout(fit, 400); setTimeout(fit, 1200);
   function render() {
-    var t = th(), n = (st.nome.trim() || 'Nome');
+    var t = th(), n = (st.nome.trim() || exName(t));
     var nf = Math.min(1, 8 / Math.max(n.length, 1));
+    inp.placeholder = 'Ex.: ' + exName(t);
     fol.style.cssText = '--a:' + t.a + ';--b:' + t.b + ';--c:' + t.c + ';--nf:' + nf.toFixed(3);
     fol.style.setProperty('--bgimg', (t.hero && /\.jpe?g$/i.test(t.hero)) ? 'url(' + new URL('assets/temas/' + t.id + '/' + t.hero, location.href).href + ')' : 'none');
     fol.className = 'folha' + (st.fonte === 'l' ? ' fx2' : '') + (st.fonte === 'c' ? ' fxc' : '') + (st.fonte === 'u' ? ' up' : '') + (n.length > 9 ? ' long' : '');

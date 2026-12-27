@@ -11,12 +11,23 @@ QTY = 80                      # etiquetas por kit
 SITE_URL = 'https://etique.vlumistudio.com.br'
 PIXEL_ID = ''                 # ID do pixel da Meta (só números). Vazio = pixel e aviso de cookies desligados
 DOMAIN_VERIFY = ''            # código de verificação de domínio da Meta (opcional)
-ASSET_V = '20261227zg'         # mude este valor a cada alteração de CSS/JS, para o celular não usar arquivo antigo
+ASSET_V = '20261227zh'         # mude este valor a cada alteração de CSS/JS, para o celular não usar arquivo antigo
 # --------------------------------------------------------------------------
 
 WA_PATH = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z'
 WAI = f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{WA_PATH}"/></svg>'
 TH = {t[0]: t for t in THEMES}
+CAT = {'gatinhos': 'f', 'princesas': 'f', 'pop': 'f', 'escola2': 'f', 'pandinha': 'f', 'unicornio': 'f', 'flores': 'f',
+       'escola': 'm', 'exploradores': 'm', 'espaco': 'm', 'futebol': 'm', 'dinossauros': 'm', 'carros': 'm', 'games': 'm', 'robos': 'm',
+       'fazendinha': 'u', 'oceano': 'u', 'arcoiris': 'u'}
+NCAT = {k: sum(1 for t in THEMES if CAT.get(t[0], 'u') == k) for k in 'fmu'}
+def cat(i): return CAT.get(i, 'u')
+def tabs():
+    return (f'<div class="cat-tabs" role="group" aria-label="Filtrar temas">'
+            f'<button type="button" data-c="" aria-pressed="true">Todos ({len(THEMES)})</button>'
+            f'<button type="button" data-c="f" aria-pressed="false">Meninas ({NCAT["f"]})</button>'
+            f'<button type="button" data-c="m" aria-pressed="false">Meninos ({NCAT["m"]})</button>'
+            f'<button type="button" data-c="u" aria-pressed="false">Para todos ({NCAT["u"]})</button></div>')
 
 def wa(msg='Oi! Quero fazer etiquetas escolares personalizadas.'):
     return f'https://wa.me/{WA}?text=' + urllib.parse.quote(msg)
@@ -91,7 +102,7 @@ def th_cards(link_index=False):
     out = ''
     for i, n, a, b, c in THEMES:
         href = f'index.html?tema={i}#previa' if link_index else '#previa'
-        out += f'<a class="th" href="{href}" data-tema="{i}" data-t="{i}" style="--a:{a};--b:{b};--c:{c}">{tico(i)}{n}</a>'
+        out += f'<a class="th" href="{href}" data-tema="{i}" data-t="{i}" data-cat="{cat(i)}" style="--a:{a};--b:{b};--c:{c}">{tico(i)}{n}</a>'
     return out
 
 arcs = ''.join(f'<path d="M{20+i*9} 400A{190-i*9} {190-i*9} 0 0 1 {400-i*9-20+9*0} 400" />' for i in range(0))
@@ -108,7 +119,7 @@ def benefits():
 
 LAB = '''<div class="lab" id="lab"><div class="panel">
 <label class="t" for="nome">1. Nome da criança</label><input id="nome" type="text" maxlength="16" placeholder="Ex.: Louise" autocomplete="off" style="margin-bottom:18px">
-<span class="t" style="display:block;font-weight:800;margin-bottom:8px">2. Tema</span><div class="mini-th">''' + ''.join(f'<button type="button" data-t="{i}" aria-pressed="false" style="--a:{a};--b:{b};--c:{c}">{tico(i)}{n}</button>' for i, n, a, b, c in THEMES) + f'''</div>
+<span class="t" style="display:block;font-weight:800;margin-bottom:8px">2. Tema</span>''' + tabs() + '''<div class="mini-th">''' + ''.join(f'<button type="button" data-t="{i}" data-cat="{cat(i)}" aria-pressed="false" style="--a:{a};--b:{b};--c:{c}">{tico(i)}{n}</button>' for i, n, a, b, c in THEMES) + f'''</div>
 
 <a id="go" class="btn wa" href="{wa()}" target="_blank" rel="noopener" style="width:100%">{WAI} Quero este kit no WhatsApp</a></div>
 <div class="out"><div class="folha" id="folha" aria-live="polite" aria-label="Exemplo de folha de etiquetas"></div><small>Exemplo ilustrativo. A prévia final é enviada pelo WhatsApp antes do pagamento.</small></div></div>'''
@@ -145,7 +156,7 @@ pages['index.html'] = page('index.html', '', f'Etiquetas escolares personalizada
 <div class="cta"><a class="btn" href="#previa">Montar minha etiqueta</a><a class="btn ghost" href="temas.html">Ver todos os temas</a></div></div>{STAGE}</div></section>
 {benefits()}
 <section><div class="wrap"><div class="sec-h"><span class="tag">Temas</span><h2>Escolha o tema favorito</h2><p>Artes originais e coloridas, para toda criança encontrar o seu.</p></div>
-<div class="themes">{th_cards()}</div></div></section>
+{tabs()}<div class="themes">{th_cards()}</div></div></section>
 <section class="soft" id="previa"><div class="wrap"><div class="sec-h"><span class="tag">Prévia</span><h2>Veja o nome da criança na etiqueta</h2><p>Digite o nome e escolha o tema. É só um exemplo: a prévia final chega pelo WhatsApp.</p></div>{LAB}</div></section>
 <section><div class="wrap"><div class="kit"><div><span class="tag">Kit completo</span><h2>Imprima <span>quantas vezes quiser</span></h2>
 <ul class="ticks"><li>Arquivo seu para sempre: reimprima sempre que precisar</li><li>Vários tamanhos na mesma folha</li><li>Para livros, cadernos, estojos, lancheiras e garrafas</li><li>Arquivo PDF em alta qualidade</li></ul>
@@ -159,10 +170,10 @@ pages['index.html'] = page('index.html', '', f'Etiquetas escolares personalizada
 # ---------------- TEMAS ----------------
 cards = ''
 for i, n, a, b, c in THEMES:
-    cards += f'<div class="box" style="background:linear-gradient(150deg,{a},{b});border:0;text-align:center">{tico(i,"tc")}<h3 style="margin:6px 0 12px">{n}</h3>{etq(i,"Nome","mini")}<p style="margin-top:14px"><a class="btn sm" href="index.html?tema={i}#previa">Ver com o nome da criança</a></p></div>'
+    cards += f'<div class="box" data-cat="{cat(i)}" style="background:linear-gradient(150deg,{a},{b});border:0;text-align:center">{tico(i,"tc")}<h3 style="margin:6px 0 12px">{n}</h3>{etq(i,"Nome","mini")}<p style="margin-top:14px"><a class="btn sm" href="index.html?tema={i}#previa">Ver com o nome da criança</a></p></div>'
 pages['temas.html'] = page('temas.html', 'Temas', f'Veja os {len(THEMES)} temas de etiquetas escolares: unicórnio, dinossauros, futebol, espaço, games, oceano e mais. Artes originais para meninos e meninas.', f'''
 <section class="page-h"><div class="wrap"><span class="tag">Temas</span><h1>{len(THEMES)} temas para toda criança</h1><p>Artes originais, coloridas e pensadas para meninos e meninas. Toque em um tema para ver o nome da criança nele.</p></div></section>
-<section style="padding-top:20px"><div class="wrap"><div class="cols" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))">{cards}</div>
+<section style="padding-top:20px"><div class="wrap"><p class="cat-count"><b>{NCAT['f']}</b> para meninas · <b>{NCAT['m']}</b> para meninos · <b>{NCAT['u']}</b> para todos</p>{tabs()}<div class="cols" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))">{cards}</div>
 <div class="box" style="margin-top:22px;text-align:center"><h3>Não achou o tema que queria?</h3><p>Conte no WhatsApp qual a ideia, e vemos o que dá para criar. Só não fazemos personagens de filmes e desenhos, que têm direitos autorais.</p><p style="margin-top:14px"><a class="btn wa sm" href="{wa('Oi! Gostaria de sugerir um tema de etiquetas.')}" target="_blank" rel="noopener">{WAI} Sugerir um tema</a></p></div></div></section>
 {cta_final()}''')
 

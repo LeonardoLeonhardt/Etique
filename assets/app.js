@@ -106,3 +106,16 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
   render();
 })();
+
+(function () {
+  document.querySelectorAll('.cat-tabs').forEach(function (tb) {
+    var target = tb.nextElementSibling;
+    tb.querySelectorAll('button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var c = btn.dataset.c;
+        tb.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === btn); });
+        if (target) Array.prototype.forEach.call(target.children, function (el) { el.hidden = !!c && el.dataset.cat !== c; });
+      });
+    });
+  });
+})();

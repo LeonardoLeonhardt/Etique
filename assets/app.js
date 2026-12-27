@@ -30,23 +30,36 @@
   var T = cfg.themes, st = { tema: T[0].id, nome: '', fonte: 'r' };
   var q = new URLSearchParams(location.search), qt = q.get('tema');
   if (qt && T.some(function (t) { return t.id === qt; })) st.tema = qt;
-  var inp = root.querySelector('#nome'), big = root.querySelector('.big'), sheet = root.querySelector('.sheet'), go = root.querySelector('#go');
+  var inp = root.querySelector('#nome'), fol = root.querySelector('#folha'), go = root.querySelector('#go');
   function th() { return T.filter(function (t) { return t.id === st.tema; })[0]; }
-  function lbl(cls, name, t) {
-    return '<div class="etq ' + cls + ' ' + (st.fonte === 'l' ? 'fx2' : '') + (st.fonte === 'u' ? ' up' : '') + '" style="--a:' + t.a + ';--b:' + t.b + ';--c:' + t.c + '"><svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><use href="#t-' + t.id + '"/></svg><span class="nm"></span></div>';
+  function art(t, i) {
+    if (t.arts && t.arts.length) return '<img src="assets/temas/' + t.id + '/' + t.arts[i % t.arts.length] + '" alt="">';
+    return '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-' + t.id + '"/></svg>';
+  }
+  var DECO = ['d-heart', 'd-star', 'd-paw', 'd-heart', 'd-star'];
+  function deco(i) { return '<svg class="dc" viewBox="0 0 24 24" aria-hidden="true"><use href="#' + DECO[i % DECO.length] + '"/></svg>'; }
+  function fl(kind, t, i, name) {
+    return '<div class="fl ' + kind + ' v' + (i % 4) + '"><span class="fa">' + art(t, i) + '</span><span class="nm">' + esc(name) + '</span>' + deco(i) + '</div>';
   }
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function rep(n, f) { var h = ''; for (var i = 0; i < n; i++) h += f(i); return h; }
+  function folha(t, n) {
+    var hero = t.hero ? '<img src="assets/temas/' + t.id + '/' + t.hero + '" alt="">' : '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-' + t.id + '"/></svg>';
+    var rounds = rep(4, function (i) { return '<div class="rd"><span class="fa">' + art(t, i) + '</span></div>'; })
+      + '<div class="rd rn"><span class="nm">' + esc(n) + '</span>' + deco(0) + '</div>';
+    return '<div class="f-head"><img class="f-logo" src="assets/logo.png" alt=""><span class="f-title">' + esc(t.n) + '</span></div>'
+      + '<div class="f-hero">' + hero + '</div>'
+      + '<div class="f-big">' + rep(5, function (i) { return fl('lg', t, i, n); }) + '</div>'
+      + '<div class="f-med">' + rep(5, function (i) { return fl('med', t, i, n); }) + '</div>'
+      + '<div class="f-small">' + rep(18, function (i) { return fl('sm', t, i % 6, n); }) + '</div>'
+      + '<div class="f-round">' + rounds + '</div>';
+  }
   function render() {
-    var t = th(), n = st.nome.trim() || 'Nome', big_html = lbl('', n, t);
-    big.innerHTML = big_html;
-    var h = '';
-    h += lbl('', n, t) + lbl('sq', n, t) + lbl('mini', n, t) + lbl('mini sq', n, t) + lbl('tiny', n, t) + lbl('tiny', n, t) + lbl('dot', n, t) + lbl('mini', n, t) + lbl('tiny', n, t) + lbl('dot', n, t);
-    sheet.innerHTML = h;
-    root.querySelectorAll('.nm').forEach(function (e, i) { e.textContent = n; });
-    root.querySelectorAll('.etq.dot .nm').forEach(function (e) { e.style.display = 'none'; });
-    var bl = big.firstChild, max = big.clientWidth - 8; bl.style.fontSize = '';
-    var fs = parseFloat(getComputedStyle(bl).fontSize);
-    while (bl.scrollWidth > max && fs > 14) { fs -= 2; bl.style.fontSize = fs + 'px'; }
+    var t = th(), n = (st.nome.trim() || 'Nome');
+    var nf = Math.min(1, 8 / Math.max(n.length, 1));
+    fol.style.cssText = '--a:' + t.a + ';--b:' + t.b + ';--c:' + t.c + ';--nf:' + nf.toFixed(3);
+    fol.className = 'folha' + (st.fonte === 'l' ? ' fx2' : '') + (st.fonte === 'u' ? ' up' : '');
+    fol.innerHTML = folha(t, n);
     root.querySelectorAll('.th, .mini-th button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.t === st.tema); });
     var msg = 'Oi! Quero o kit de etiquetas escolares. Tema: ' + t.n + '.' + (st.nome.trim() ? ' Nome: ' + st.nome.trim() + '.' : '');
     go.href = 'https://wa.me/' + cfg.wa + '?text=' + encodeURIComponent(msg);
@@ -55,7 +68,6 @@
   root.querySelectorAll('.mini-th button').forEach(function (b) { b.addEventListener('click', function () { st.tema = b.dataset.t; render(); track('ViewContent', { content_name: th().n, content_category: 'tema' }); }); });
   root.querySelectorAll('.chips button').forEach(function (b) { b.addEventListener('click', function () { st.fonte = b.dataset.f; root.querySelectorAll('.chips button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); render(); }); });
   document.querySelectorAll('a[data-tema]').forEach(function (a) { a.addEventListener('click', function () { st.tema = a.dataset.tema; render(); }); });
-  window.addEventListener('resize', render);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
   render();
 })();

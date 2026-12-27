@@ -1,0 +1,16 @@
+ARTES DOS TEMAS
+===============
+Para cada tema, crie uma pasta com o id do tema (ex.: assets/temas/gatinhos/) e coloque dentro:
+
+  hero.png     personagem grande da folha (lado esquerdo). PNG com fundo transparente, ~800 px de largura ou mais.
+  icone.png    ícone do tema usado nos cartões e botões (quadrado, ~300 px, fundo transparente).
+  a1.png ... a5.png   as artes que aparecem nas etiquetas (rostos, poses, mascote, casinha...).
+                      Quadradas, fundo transparente, ~300 px. Podem ser de 1 a 5; se tiver menos, elas se repetem.
+
+Se faltar algum arquivo, o site usa a ilustração provisória do tema, então dá para ir trocando aos poucos.
+
+Ids dos temas (a pasta precisa ter exatamente este nome):
+  unicornio, dinossauros, futebol, princesas, games, espaco, oceano, carros, flores, robos, arcoiris, gatinhos
+
+Depois de colocar os arquivos, rode `python3 build.py` (ou me envie as imagens que eu publico) e aumente ASSET_V no build.py.
+Use só personagens originais (sem personagens de filmes, séries ou jogos).
